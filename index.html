@@ -18,7 +18,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
@@ -37,7 +37,7 @@
   --amber:#F59E0B; --amber-dim:rgba(245,158,11,.18); /* Petroleum-only accent */
   --glow-sm:0 0 18px rgba(56,189,248,.12); --glow-md:0 0 32px rgba(56,189,248,.16); --glow-lg:0 0 64px rgba(56,189,248,.2);
   --shadow-card:0 8px 32px rgba(0,0,0,.35); --shadow-lifted:0 24px 60px rgba(0,0,0,.45);
-  --text-primary:#F4F6F9; --text-secondary:#B6C3D2; --text-muted:#5C6B7E; --text-inverse:#0A1320;
+  --text-primary:#F4F6F9; --text-secondary:#B6C3D2; --text-muted:#93A6B8; --text-inverse:#0A1320;
   --border:#1E2A40; --border-strong:#283955; --border-bright:rgba(56,189,248,.32);
   --rule:#1E2A40; --rule-strong:#283955;
 }
@@ -48,13 +48,13 @@
   --amber:#B45309; --amber-dim:rgba(180,83,9,.12);
   --glow-sm:0 4px 16px rgba(15,74,138,.06); --glow-md:0 8px 28px rgba(15,74,138,.1); --glow-lg:0 16px 48px rgba(15,74,138,.14);
   --shadow-card:0 4px 24px rgba(26,34,56,.06); --shadow-lifted:0 18px 48px rgba(26,34,56,.1);
-  --text-primary:#1A2238; --text-secondary:#4A5366; --text-muted:#7E8595; --text-inverse:#FBF8F2;
+  --text-primary:#1A2238; --text-secondary:#4A5366; --text-muted:#5B6273; --text-inverse:#FBF8F2;
   --border:#DCD3BD; --border-strong:#C7BEA3; --border-bright:rgba(15,74,138,.32);
   --rule:#DCD3BD; --rule-strong:#C7BEA3;
 }
 :root{
-  --font-sans:'Inter',-apple-system,system-ui,sans-serif;
-  --font-display:'Fraunces','Times New Roman',serif;
+  --font-sans:'IBM Plex Sans',-apple-system,system-ui,sans-serif;
+  --font-display:'IBM Plex Serif','Times New Roman',serif;
   --font-mono:'JetBrains Mono',ui-monospace,monospace;
   --font-ar:'Noto Sans Arabic',sans-serif;
   --font-ar-display:'Noto Naskh Arabic',serif;
@@ -70,6 +70,7 @@
 ========================================================= */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+p{text-wrap:pretty}
 body{
   background:var(--bg-primary); color:var(--text-primary);
   font-family:var(--font-sans); line-height:1.65;
@@ -98,8 +99,8 @@ h3,h4{font-family:var(--font-sans);font-weight:700;letter-spacing:-.015em;line-h
 body.rtl h1,body.rtl h2,body.rtl h3,body.rtl h4{font-family:var(--font-ar);font-weight:700;letter-spacing:0}
 .eyebrow{
   display:inline-block;
-  font-family:var(--font-mono);font-size:.7rem;
-  letter-spacing:.12em;text-transform:uppercase;
+  font-family:var(--font-sans);font-size:.9rem;
+  letter-spacing:0;text-transform:none;font-weight:600;
   color:var(--accent);margin-bottom:1.2rem;
 }
 .eyebrow::before{content:"§ "}
@@ -205,7 +206,7 @@ body.rtl .nav-links a.nav-home::before{transform:scaleX(-1)}
 .nav-right{display:flex;align-items:center;gap:.55rem}
 .icon-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
-  font-family:var(--font-mono);font-size:.74rem;font-weight:500;
+  font-family:var(--font-mono);font-size:.82rem;font-weight:500;
   color:var(--text-secondary);
   padding:.45rem .65rem;border:1px solid var(--border);border-radius:8px;
   transition:color .2s,border-color .2s,background .2s,transform .2s;
@@ -271,7 +272,7 @@ body.rtl .nav-links a.nav-home::before{transform:scaleX(-1)}
   margin-bottom:1.2rem;
 }
 .filter-chip{
-  font-family:var(--font-mono);font-size:.74rem;font-weight:500;
+  font-family:var(--font-mono);font-size:.82rem;font-weight:500;
   letter-spacing:.04em;text-transform:uppercase;
   color:var(--text-secondary);
   padding:.55rem 1rem;
@@ -286,13 +287,13 @@ body.rtl .nav-links a.nav-home::before{transform:scaleX(-1)}
 /* Confidentiality strip · the trust signal */
 .confidence-strip{
   display:flex;align-items:center;gap:.6rem;
-  font-family:var(--font-mono);font-size:.7rem;
+  font-family:var(--font-mono);font-size:.8rem;
   color:var(--text-muted);letter-spacing:.04em;
 }
 .confidence-strip::before{
   content:"";flex-shrink:0;
   width:7px;height:7px;border-radius:50%;background:#22c55e;
-  box-shadow:0 0 10px #22c55e;animation:blink 1.8s ease-in-out infinite;
+  box-shadow:0 0 0 0 transparent;
 }
 @keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
 .confidence-strip strong{color:var(--text-secondary);font-weight:600;text-transform:none;letter-spacing:0;font-family:var(--font-sans);font-size:.78rem}
@@ -306,7 +307,7 @@ body.rtl .nav-links a.nav-home::before{transform:scaleX(-1)}
 }
 .port-thread .container{display:grid;grid-template-columns:160px 1fr;gap:2.5rem;align-items:start;max-width:980px}
 .port-thread .label{
-  font-family:var(--font-mono);font-size:.7rem;
+  font-family:var(--font-mono);font-size:.8rem;
   color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase;
   padding-top:.3rem;
 }
@@ -320,7 +321,7 @@ body.rtl .nav-links a.nav-home::before{transform:scaleX(-1)}
 body.rtl .port-thread p{font-family:var(--font-ar-display);font-weight:500}
 .port-thread .v-tokens{
   display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem;
-  font-family:var(--font-mono);font-size:.7rem;
+  font-family:var(--font-mono);font-size:.8rem;
   color:var(--accent);letter-spacing:.08em;text-transform:uppercase;
 }
 .port-thread .v-tokens span{padding:.25rem .6rem;border:1px solid var(--accent-border);border-radius:99px;background:var(--accent-dim)}
@@ -370,7 +371,7 @@ body.rtl .port-thread p{font-family:var(--font-ar-display);font-weight:500}
 
 .case-tag{
   display:inline-flex;align-items:center;gap:.5rem;
-  font-family:var(--font-mono);font-size:.66rem;
+  font-family:var(--font-mono);font-size:.78rem;
   color:var(--accent);letter-spacing:.1em;text-transform:uppercase;
   margin-bottom:1rem;
 }
@@ -405,7 +406,7 @@ body.rtl .port-thread p{font-family:var(--font-ar-display);font-weight:500}
 }
 .case-cta-link{
   display:inline-flex;align-items:center;gap:.45rem;
-  font-family:var(--font-mono);font-size:.72rem;font-weight:500;
+  font-family:var(--font-mono);font-size:.8rem;font-weight:500;
   letter-spacing:.06em;text-transform:uppercase;
   color:var(--accent);
 }
@@ -420,7 +421,7 @@ body.rtl .case-cta-link::after{transform:scaleX(-1)}
   background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F4A8A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14M12 5l7 7-7 7'/></svg>") center/contain no-repeat;
 }
 .case-meta{
-  font-family:var(--font-mono);font-size:.62rem;
+  font-family:var(--font-mono);font-size:.78rem;
   color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;
 }
 
@@ -445,7 +446,7 @@ body.rtl .case-cta-link::after{transform:scaleX(-1)}
 }
 .case-expand-meta{
   display:flex;flex-direction:column;gap:.5rem;align-items:flex-end;
-  font-family:var(--font-mono);font-size:.7rem;
+  font-family:var(--font-mono);font-size:.8rem;
   color:var(--text-muted);letter-spacing:.06em;
 }
 body.rtl .case-expand-meta{align-items:flex-start}
@@ -468,12 +469,12 @@ body.rtl .case-expand-meta{align-items:flex-start}
   border-bottom:1px dashed var(--rule);
 }
 .case-client .client-label{
-  font-family:var(--font-mono);font-size:.65rem;
+  font-family:var(--font-mono);font-size:.78rem;
   color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase;
 }
 .case-client .client-name{font-size:1.02rem;color:var(--text-primary);font-weight:500}
 .case-client .nda-note{
-  font-family:var(--font-mono);font-size:.66rem;
+  font-family:var(--font-mono);font-size:.78rem;
   color:var(--text-muted);letter-spacing:.04em;
 }
 .case-client .nda-note::before{content:"⌗ ";color:var(--accent)}
@@ -501,7 +502,7 @@ body.rtl .case[data-rhythm="even"] .case-reading > *{direction:rtl}
 }
 .case-block-label{
   display:inline-block;
-  font-family:var(--font-mono);font-size:.66rem;font-weight:600;
+  font-family:var(--font-mono);font-size:.78rem;font-weight:600;
   color:var(--accent);letter-spacing:.18em;text-transform:uppercase;
   padding-bottom:.5rem;
   border-bottom:1px solid var(--accent-border);
@@ -538,7 +539,7 @@ body.rtl .case-quote-mark{left:auto;right:.6rem}
 body.rtl .case-quote-text{font-family:var(--font-ar-display);font-style:normal;font-weight:500;padding-left:0;padding-right:1.8rem}
 .case-quote-attr{
   display:block;padding-left:1.8rem;
-  font-family:var(--font-mono);font-size:.66rem;
+  font-family:var(--font-mono);font-size:.78rem;
   color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;
 }
 body.rtl .case-quote-attr{padding-left:0;padding-right:1.8rem}
@@ -560,7 +561,7 @@ body.rtl .case-quote-attr{padding-left:0;padding-right:1.8rem}
 }
 .case[data-industry="energy"] .metric-value{color:var(--amber)}
 .metric-label{
-  font-family:var(--font-mono);font-size:.65rem;
+  font-family:var(--font-mono);font-size:.78rem;
   color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;
   line-height:1.4;
 }
@@ -584,7 +585,7 @@ body.rtl .case-quote-attr{padding-left:0;padding-right:1.8rem}
 .case-soft-cta-text strong{color:var(--text-primary);font-weight:600}
 .case-soft-cta-link{
   display:inline-flex;align-items:center;gap:.4rem;
-  font-family:var(--font-mono);font-size:.72rem;font-weight:500;
+  font-family:var(--font-mono);font-size:.8rem;font-weight:500;
   color:var(--accent);letter-spacing:.06em;text-transform:uppercase;
 }
 .case-soft-cta-link::after{
@@ -652,7 +653,6 @@ body.rtl .case-soft-cta-link:hover::after{transform:translateX(-3px)}
 }
 .vp-live-tag::before{
   content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);
-  animation:blink 1.4s ease-in-out infinite;
 }
 /* KPI grid: 3 cols × 2 rows */
 .vp-kpis{
@@ -680,7 +680,7 @@ body.rtl .vp-kpi-trend{right:auto;left:.6rem}
   font-size:1.18rem;font-weight:800;color:var(--accent);
   letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;
 }
-.vp-kpi .vp-kpi-value small{font-size:.65rem;color:var(--text-muted);font-weight:600;margin-left:.15rem}
+.vp-kpi .vp-kpi-value small{font-size:.78rem;color:var(--text-muted);font-weight:600;margin-left:.15rem}
 .vp-kpi.amber .vp-kpi-value{color:var(--amber)}
 /* Chart panel · title + chart + axis */
 .vp-chart-card{
@@ -768,7 +768,7 @@ body.rtl .vp-chart-yaxis{text-align:left;padding-right:0;padding-left:.2rem}
 .case.in-view .vp-gauge-fill[data-pct="92"]{width:92%}
 .case.in-view .vp-gauge-fill[data-pct="78"]{width:78%}
 .vp-gauge-value{
-  font-family:var(--font-mono);font-size:.62rem;font-weight:600;
+  font-family:var(--font-mono);font-size:.78rem;font-weight:600;
   color:var(--accent);letter-spacing:.04em;font-variant-numeric:tabular-nums;
 }
 .vp-gauge-value.amber{color:var(--amber)}
@@ -879,7 +879,7 @@ body.rtl .vl-yaxis{text-align:left;padding-right:0;padding-left:.2rem}
 .vl-row{display:grid;grid-template-columns:1.8fr 1fr;gap:.6rem}
 .vl-table{
   background:var(--bg-elevated);border:1px solid var(--rule);
-  border-radius:var(--radius);padding:.5rem .6rem;font-family:var(--font-mono);font-size:.62rem;
+  border-radius:var(--radius);padding:.5rem .6rem;font-family:var(--font-mono);font-size:.78rem;
   display:flex;flex-direction:column;
 }
 .vl-table-title{
@@ -1016,7 +1016,7 @@ body.rtl .vl-table .vl-tr .num{text-align:left}
 }
 .vb-msg{
   padding:.55rem .75rem;border-radius:14px;
-  font-size:.7rem;line-height:1.4;
+  font-size:.8rem;line-height:1.4;
   max-width:75%;
   opacity:0;transform:translateY(8px);
 }
@@ -1062,9 +1062,9 @@ body.rtl .vb-msg.bot{border-bottom-left-radius:14px;border-bottom-right-radius:4
   content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
   background:rgba(0,0,0,.2);
 }
-.vb-book-info{display:flex;flex-direction:column;gap:.2rem;font-size:.62rem}
-.vb-book-info .vb-book-title{font-weight:600;color:var(--text-primary);font-size:.66rem}
-.vb-book-info .vb-book-price{color:var(--accent);font-weight:600;font-family:var(--font-mono);font-size:.62rem}
+.vb-book-info{display:flex;flex-direction:column;gap:.2rem;font-size:.78rem}
+.vb-book-info .vb-book-title{font-weight:600;color:var(--text-primary);font-size:.78rem}
+.vb-book-info .vb-book-price{color:var(--accent);font-weight:600;font-family:var(--font-mono);font-size:.78rem}
 .vb-book-info .vb-book-stock{color:#22c55e;font-family:var(--font-mono);font-size:.58rem;letter-spacing:.04em;text-transform:uppercase}
 
 /* Non-profit automation flow · screenshot-grade */
@@ -1131,7 +1131,7 @@ body.rtl .vb-msg.bot{border-bottom-left-radius:14px;border-bottom-right-radius:4
   0%{offset-distance:0%}
   100%{offset-distance:100%}
 }
-.vn-icon{font-family:var(--font-mono);font-size:.7rem;fill:var(--accent);font-weight:600;text-anchor:middle;dominant-baseline:central}
+.vn-icon{font-family:var(--font-mono);font-size:.8rem;fill:var(--accent);font-weight:600;text-anchor:middle;dominant-baseline:central}
 .vn-label{font-family:var(--font-mono);font-size:.55rem;fill:var(--text-muted);text-anchor:middle;text-transform:uppercase;letter-spacing:.08em}
 .vn-rate{font-family:var(--font-mono);font-size:.5rem;fill:#22c55e;text-anchor:middle;letter-spacing:.04em;font-weight:600}
 .vn-pill.no-caret::after{display:none}
@@ -1185,7 +1185,7 @@ body.rtl .vb-msg.bot{border-bottom-left-radius:14px;border-bottom-right-radius:4
 .vt-dot:nth-child(2){background:#f59e0b}
 .vt-dot:nth-child(3){background:#22c55e}
 .vt-url{
-  flex:1;margin-left:.6rem;font-family:var(--font-mono);font-size:.62rem;
+  flex:1;margin-left:.6rem;font-family:var(--font-mono);font-size:.78rem;
   color:var(--text-muted);background:var(--bg-elevated);padding:.25rem .6rem;
   border-radius:99px;letter-spacing:.04em;
 }
@@ -1194,7 +1194,7 @@ body.rtl .vb-msg.bot{border-bottom-left-radius:14px;border-bottom-right-radius:4
   display:flex;gap:.4rem;padding:.6rem 0;border-bottom:1px solid var(--rule);
 }
 .vt-nav-logo{
-  font-family:var(--font-sans);font-weight:800;font-size:.7rem;
+  font-family:var(--font-sans);font-weight:800;font-size:.8rem;
   color:var(--text-primary);letter-spacing:-.01em;
 }
 .vt-nav-spacer{flex:1}
@@ -1257,7 +1257,7 @@ body.rtl .vb-msg.bot{border-bottom-left-radius:14px;border-bottom-right-radius:4
   color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;
 }
 .vt-input-value{
-  font-family:var(--font-sans);font-size:.62rem;color:var(--text-primary);font-weight:600;
+  font-family:var(--font-sans);font-size:.78rem;color:var(--text-primary);font-weight:600;
 }
 .vt-book-btn{
   background:var(--accent);color:var(--text-inverse);
@@ -1354,7 +1354,7 @@ body.rtl .vb-msg.bot{border-bottom-left-radius:14px;border-bottom-right-radius:4
   50%{transform:scale(1.06)}
 }
 .vc-center-text{
-  font-family:var(--font-sans);font-size:.65rem;font-weight:700;
+  font-family:var(--font-sans);font-size:.78rem;font-weight:700;
   fill:var(--text-inverse);text-anchor:middle;dominant-baseline:central;
   letter-spacing:-.01em;
 }
@@ -1413,7 +1413,7 @@ body.rtl .vb-msg.bot{border-bottom-left-radius:14px;border-bottom-right-radius:4
   letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;
 }
 .stat-label{
-  font-family:var(--font-mono);font-size:.7rem;
+  font-family:var(--font-mono);font-size:.8rem;
   color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;
 }
 
@@ -1436,8 +1436,8 @@ body.rtl .vb-msg.bot{border-bottom-left-radius:14px;border-bottom-right-radius:4
 }
 .port-cta-buttons{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem}
 .port-cta-meta{
-  font-family:var(--font-mono);font-size:.72rem;
-  color:var(--text-muted);letter-spacing:.06em;
+  font-family:var(--font-mono);font-size:.8rem;
+  color:var(--text-muted);letter-spacing:.02em;
   display:flex;gap:1.2rem;flex-wrap:wrap;
 }
 .port-cta-meta span{display:inline-flex;align-items:center;gap:.4rem}
@@ -1454,7 +1454,7 @@ body.rtl .vb-msg.bot{border-bottom-left-radius:14px;border-bottom-right-radius:4
 }
 [data-theme="dark"] .site-footer{background:#080F1A}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
-.footer-col h4{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.2rem;font-weight:500}
+.footer-col h4{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1.2rem;font-weight:500}
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
 .footer-col a{font-size:.88rem;color:var(--text-secondary);transition:color .2s}
 .footer-col a:hover{color:var(--accent)}
@@ -1471,7 +1471,7 @@ body.rtl .vb-msg.bot{border-bottom-left-radius:14px;border-bottom-right-radius:4
 .footer-bottom{
   padding-top:2rem;border-top:1px solid var(--border);
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
-  font-family:var(--font-mono);font-size:.74rem;color:var(--text-muted);
+  font-family:var(--font-mono);font-size:.82rem;color:var(--text-muted);
 }
 @media (max-width:768px){
   .footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem;margin-bottom:2rem}
@@ -1487,11 +1487,11 @@ body.rtl .vb-msg.bot{border-bottom-left-radius:14px;border-bottom-right-radius:4
   width:56px;height:56px;background:#25D366;
   border-radius:50%;display:flex;align-items:center;justify-content:center;
   color:#fff;z-index:9990;
-  box-shadow:0 8px 24px rgba(37,211,102,.4);
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
   transition:transform .3s var(--ease),box-shadow .3s;
 }
 body.rtl .float-wa{right:auto;left:1.6rem}
-.float-wa:hover{transform:scale(1.1);box-shadow:0 12px 32px rgba(37,211,102,.55)}
+.float-wa:hover{transform:scale(1.1);box-shadow:0 12px 32px rgba(0,0,0,.45)}
 .float-wa svg{width:28px;height:28px;fill:#fff}
 .float-wa::before{
   content:"";position:absolute;inset:0;border-radius:50%;
@@ -1533,12 +1533,12 @@ body.rtl .float-wa{right:auto;left:1.6rem}
 .demo-list li{position:relative;padding-inline-start:1.05rem;font-size:.9rem;line-height:1.5;color:var(--text-secondary)}
 .demo-list li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:.4rem;height:.4rem;border-radius:50%;background:var(--accent)}
 .demo-list.stops li::before{background:var(--amber)}
-.demo-h{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:.2rem 0 .5rem}
+.demo-h{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:.2rem 0 .5rem}
 .demo-links{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;margin-bottom:1rem}
-.demo-links a{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.demo-links a{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
 .demo-links a.sub{color:var(--text-secondary)}
 .case-card.demo-card{cursor:auto}
-.case-card.demo-card .case-thumb{height:auto;min-height:0;padding:1rem 1.1rem;justify-content:flex-start;text-align:start;font-family:var(--font-mono);font-size:.74rem;color:var(--text-secondary);line-height:1.6}
+.case-card.demo-card .case-thumb{height:auto;min-height:0;background:transparent;border:0;border-radius:0;box-shadow:none;padding:1rem 1.1rem;justify-content:flex-start;text-align:start;font-family:var(--font-mono);font-size:.82rem;color:var(--text-secondary);line-height:1.6}
 .case-grid .case.demo{grid-column:auto}
 .limits{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem 2.4rem}
 .limits h3{font-size:1.05rem;margin:0 0 .4rem;color:var(--text-primary)}
@@ -1648,7 +1648,7 @@ body.rtl .float-wa{right:auto;left:1.6rem}
       <article class="case demo reveal" id="demo-1" data-rhythm="odd">
         <div class="case-card demo-card">
           <div class="case-tag"><span class="en">Clinic front desk</span><span class="ar">استقبال عيادة</span></div>
-          <h3 class="case-title"><span class="en">A clinic front desk on WhatsApp</span><span class="ar">استقبال عيادة على واتساب</span></h3>
+          <h2 class="case-title"><span class="en">A clinic front desk on WhatsApp</span><span class="ar">استقبال عيادة على واتساب</span></h2>
           <p class="case-teaser"><span class="en">The visitor chats on one side and the booking request lands on the desk screen on the other.</span><span class="ar">الزائر يتحدث على جهة، وطلب الحجز يظهر على شاشة الاستقبال على الجهة الأخرى.</span></p>
           <div class="case-thumb"><span class="en">Dental and dermatology versions. Egyptian Arabic, English and Franco-Arabic.</span><span class="ar">نسخة أسنان ونسخة جلدية. عربي مصري وإنجليزي وفرانكو.</span></div>
           <div>
@@ -1667,7 +1667,7 @@ body.rtl .float-wa{right:auto;left:1.6rem}
       <article class="case demo reveal" id="demo-2" data-rhythm="even">
         <div class="case-card demo-card">
           <div class="case-tag"><span class="en">Voice receptionist</span><span class="ar">موظفة استقبال صوتية</span></div>
-          <h3 class="case-title"><span class="en">A clinic phone line that answers itself</span><span class="ar">خط هاتف عيادة يرد بنفسه</span></h3>
+          <h2 class="case-title"><span class="en">A clinic phone line that answers itself</span><span class="ar">خط هاتف عيادة يرد بنفسه</span></h2>
           <p class="case-teaser"><span class="en">Talk to it in the browser in Egyptian Arabic or English. It books the appointment and shows the booking and the transcript when the call ends.</span><span class="ar">تحدّث معه من المتصفح بالعربي المصري أو الإنجليزي. يحجز الموعد ويعرض الحجز والنص عند انتهاء المكالمة.</span></p>
           <div class="case-thumb"><span class="en">One page, one button. No signup, no key.</span><span class="ar">صفحة واحدة وزر واحد. بدون تسجيل وبدون مفتاح.</span></div>
           <div>
@@ -1686,7 +1686,7 @@ body.rtl .float-wa{right:auto;left:1.6rem}
       <article class="case demo reveal" id="demo-3" data-rhythm="odd">
         <div class="case-card demo-card">
           <div class="case-tag"><span class="en">Four business types</span><span class="ar">أربعة أنواع نشاط</span></div>
-          <h3 class="case-title"><span class="en">Four WhatsApp-style assistants on one engine</span><span class="ar">أربعة مساعدين بأسلوب واتساب على محرك واحد</span></h3>
+          <h2 class="case-title"><span class="en">Four WhatsApp-style assistants on one engine</span><span class="ar">أربعة مساعدين بأسلوب واتساب على محرك واحد</span></h2>
           <p class="case-teaser"><span class="en">A café, a real estate office, a gym and a salon. Each one finishes a job: a table, a viewing, a trial session, a stylist appointment.</span><span class="ar">كافيه ومكتب عقارات وجيم وصالون. كل واحد ينهي مهمة: طاولة أو معاينة أو حصة تجريبية أو موعد مع مصففة.</span></p>
           <div class="case-thumb"><span class="en">Egyptian Arabic, English and Franco-Arabic. It follows a switch mid-chat.</span><span class="ar">عربي مصري وإنجليزي وفرانكو. يتابعك إذا غيّرت اللغة أثناء المحادثة.</span></div>
           <div>
@@ -1705,7 +1705,7 @@ body.rtl .float-wa{right:auto;left:1.6rem}
       <article class="case demo reveal" id="demo-4" data-rhythm="even">
         <div class="case-card demo-card">
           <div class="case-tag"><span class="en">Data cleaning</span><span class="ar">تنظيف البيانات</span></div>
-          <h3 class="case-title"><span class="en">Messy CSV in, clean file and dashboard out</span><span class="ar">ملف CSV مبعثر يدخل، وملف نظيف ولوحة تخرج</span></h3>
+          <h2 class="case-title"><span class="en">Messy CSV in, clean file and dashboard out</span><span class="ar">ملف CSV مبعثر يدخل، وملف نظيف ولوحة تخرج</span></h2>
           <p class="case-teaser"><span class="en">Every change it makes to the data is written to a log you can read.</span><span class="ar">كل تعديل يجريه على البيانات يُسجَّل في سجل يمكنك قراءته.</span></p>
           <div class="case-thumb"><span class="en">Runs in your browser tab. Nothing is uploaded.</span><span class="ar">يعمل داخل تبويب المتصفح. لا يُرفع أي شيء.</span></div>
           <div>
@@ -1725,7 +1725,7 @@ body.rtl .float-wa{right:auto;left:1.6rem}
       <article class="case demo reveal" id="demo-5" data-rhythm="odd">
         <div class="case-card demo-card">
           <div class="case-tag"><span class="en">Clinic website</span><span class="ar">موقع عيادة</span></div>
-          <h3 class="case-title"><span class="en">A clinic website in English and Arabic</span><span class="ar">موقع عيادة بالإنجليزية والعربية</span></h3>
+          <h2 class="case-title"><span class="en">A clinic website in English and Arabic</span><span class="ar">موقع عيادة بالإنجليزية والعربية</span></h2>
           <p class="case-teaser"><span class="en">One page that switches between English (left to right) and Arabic (right to left). The one demo that shows what your own clinic site could look like.</span><span class="ar">صفحة واحدة تتبدل بين الإنجليزية (من اليسار لليمين) والعربية (من اليمين لليسار). العرض الذي يُريك شكل موقع عيادتك.</span></p>
           <div class="case-thumb"><span class="en">A starter template, not a finished site for any clinic.</span><span class="ar">قالب مبدئي، وليس موقعًا جاهزًا لأي عيادة.</span></div>
           <div>
@@ -1745,7 +1745,7 @@ body.rtl .float-wa{right:auto;left:1.6rem}
       <article class="case demo reveal" id="demo-6" data-rhythm="even">
         <div class="case-card demo-card">
           <div class="case-tag"><span class="en">Property office</span><span class="ar">مكتب عقارات</span></div>
-          <h3 class="case-title"><span class="en">An instant price range for a property office</span><span class="ar">نطاق سعر فوري لمكتب عقارات</span></h3>
+          <h2 class="case-title"><span class="en">An instant price range for a property office</span><span class="ar">نطاق سعر فوري لمكتب عقارات</span></h2>
           <p class="case-teaser"><span class="en">A visitor picks area, type, size and condition and gets a price range with the arithmetic shown. The figures are a formula, not a valuation.</span><span class="ar">يختار الزائر المنطقة والنوع والمساحة والحالة ويحصل على نطاق سعري مع الحساب. الأرقام معادلة وليست تقييمًا.</span></p>
           <div class="case-thumb"><span class="en">English and Arabic. A starter, not a finished page for any office.</span><span class="ar">بالإنجليزية والعربية. قالب مبدئي، وليس صفحة جاهزة لأي مكتب.</span></div>
           <div>
@@ -1765,7 +1765,7 @@ body.rtl .float-wa{right:auto;left:1.6rem}
       <article class="case demo reveal" id="demo-7" data-rhythm="odd">
         <div class="case-card demo-card">
           <div class="case-tag"><span class="en">Clinic intake</span><span class="ar">استقبال العيادة</span></div>
-          <h3 class="case-title"><span class="en">From first message to no-show, in one page</span><span class="ar">من أول رسالة إلى الغياب، في صفحة واحدة</span></h3>
+          <h2 class="case-title"><span class="en">From first message to no-show, in one page</span><span class="ar">من أول رسالة إلى الغياب، في صفحة واحدة</span></h2>
           <p class="case-teaser"><span class="en">A patient messages, the bot answers, a slot is held, the visit is booked, reminders are prepared and a no-show is logged. A simulation: nothing is sent.</span><span class="ar">يراسل المريض، يرد المساعد، يُحجز الموعد مؤقتًا ثم يُثبَّت، تُجهَّز التذكيرات، ويُسجَّل الغياب. محاكاة: لا يُرسل شيء.</span></p>
           <div class="case-thumb"><span class="en">Simulated clock. English and Egyptian Arabic.</span><span class="ar">ساعة محاكاة. بالإنجليزية والعربية المصرية.</span></div>
           <div>
@@ -1792,10 +1792,10 @@ body.rtl .float-wa{right:auto;left:1.6rem}
 <section class="port-stats" id="stats">
   <div class="container">
     <div class="limits">
-      <div><h3><span class="en">Invented data</span><span class="ar">بيانات مختلقة</span></h3><p><span class="en">The clinics, cafés, listings and patients in these demos do not exist. Prices are placeholders.</span><span class="ar">العيادات والكافيهات والوحدات والمرضى في هذه العروض غير موجودة. والأسعار أرقام تجريبية.</span></p></div>
-      <div><h3><span class="en">Nothing is sent</span><span class="ar">لا شيء يُرسل</span></h3><p><span class="en">No demo sends a message to a real WhatsApp number, a real phone or a real clinic.</span><span class="ar">لا يرسل أي عرض رسالة إلى رقم واتساب حقيقي أو هاتف حقيقي أو عيادة حقيقية.</span></p></div>
-      <div><h3><span class="en">Not client work</span><span class="ar">ليست عمل عملاء</span></h3><p><span class="en">These are our own builds. They show how we work, not results at a customer.</span><span class="ar">هذه أعمالنا الخاصة. تُظهر كيف نعمل، وليست نتائج عند عميل.</span></p></div>
-      <div><h3><span class="en">The code is open</span><span class="ar">الكود مفتوح</span></h3><p><span class="en">Each demo links to its public code, with tests and a README that lists what it does not do.</span><span class="ar">كل عرض يربط بالكود العام، مع اختبارات وملف شرح يذكر ما لا يفعله.</span></p></div>
+      <div><h3><span class="en">Invented data</span><span class="ar">بيانات مختلقة</span></h2><p><span class="en">The clinics, cafés, listings and patients in these demos do not exist. Prices are placeholders.</span><span class="ar">العيادات والكافيهات والوحدات والمرضى في هذه العروض غير موجودة. والأسعار أرقام تجريبية.</span></p></div>
+      <div><h3><span class="en">Nothing is sent</span><span class="ar">لا شيء يُرسل</span></h2><p><span class="en">No demo sends a message to a real WhatsApp number, a real phone or a real clinic.</span><span class="ar">لا يرسل أي عرض رسالة إلى رقم واتساب حقيقي أو هاتف حقيقي أو عيادة حقيقية.</span></p></div>
+      <div><h3><span class="en">Not client work</span><span class="ar">ليست عمل عملاء</span></h2><p><span class="en">These are our own builds. They show how we work, not results at a customer.</span><span class="ar">هذه أعمالنا الخاصة. تُظهر كيف نعمل، وليست نتائج عند عميل.</span></p></div>
+      <div><h3><span class="en">The code is open</span><span class="ar">الكود مفتوح</span></h2><p><span class="en">Each demo links to its public code, with tests and a README that lists what it does not do.</span><span class="ar">كل عرض يربط بالكود العام، مع اختبارات وملف شرح يذكر ما لا يفعله.</span></p></div>
     </div>
   </div>
 </section>

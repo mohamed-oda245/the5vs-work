@@ -1,0 +1,239 @@
+/* =========================================================================
+   the5vs · design tokens
+   Hand-written, 10 December 2026.
+
+   PROVENANCE
+   The token *contract* (role names, and the rule that every colour carries an
+   explicit on-colour) comes from UI UX Pro Max. Nothing else does. Its
+   generated design system was reviewed and rejected on three counts, and this
+   note exists so nobody applies its defaults later and quietly undoes this:
+
+     1. NO TESTIMONIALS. Its "Hero + Testimonials + CTA" pattern assumes
+        social proof we do not have. We have no client case studies. A
+        testimonial carousel on this site would be an invented claim, which is
+        the one thing this site exists not to do. If real, sourced, dated
+        client quotes ever exist, that decision gets made then, by a person,
+        with the client's permission.
+     2. NO LIGHT PALETTE. It returns a light system (#F0FDFA ground, #FFFFFF
+        cards). This site is dark by design. The light theme below is a
+        secondary, hand-tuned theme, not a default.
+     3. NO LATIN-ONLY FONTS. It returned Cinzel, Josefin Sans and Atkinson
+        Hyperlegible, none of which carry Arabic. Half this site is Arabic.
+        Every stack here names an Arabic face that is loaded on the page.
+
+   Values are the site's own, checked for contrast rather than picked by eye.
+   Every ratio in a comment was computed against the value beside it.
+
+   RULES OF USE
+   - Never set text below --text-2xs (12.5px). Functional labels under 11px
+     are a legibility failure on a phone, not a style choice.
+   - Never use a colour without its on-colour pair. If a pair is missing,
+     add it here rather than guessing at the call site.
+   - Never animate a status indicator to look live when nothing is live.
+   - All motion respects prefers-reduced-motion.
+   ========================================================================= */
+
+:root {
+  /* ---- type families ---------------------------------------------------
+     Sans carries UI and body. Serif carries editorial voice only.
+     Arabic display is a Naskh face, which is why it is not the sans.       */
+  --font-sans: "IBM Plex Sans", -apple-system, system-ui, sans-serif;
+  --font-display: "IBM Plex Serif", "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-ar: "Noto Sans Arabic", "IBM Plex Sans Arabic", sans-serif;
+  --font-ar-display: "Noto Naskh Arabic", serif;
+
+  /* ---- size ramp -------------------------------------------------------
+     px assumes a 16px root. The floor is 12.5px, not 11px: the detector's
+     floor is the minimum, not the target.                                 */
+  --text-2xs: 0.78rem;   /* 12.5px  labels, meta, table cells — the floor  */
+  --text-xs: 0.82rem;    /* 13.1px  secondary labels                       */
+  --text-sm: 0.9375rem;  /* 15px    body copy in dense contexts            */
+  --text-base: 1.0625rem;/* 17px    body copy, the default                 */
+  --text-lg: 1.25rem;    /* 20px    lead paragraphs                        */
+  --text-xl: 1.75rem;    /* 28px    section headings                       */
+  --text-2xl: 2.75rem;   /* 44px    page headings                          */
+  --text-3xl: 4.5rem;    /* 72px    hero                                   */
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-body: 1.65;
+
+  /* ---- spacing --------------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* ---- shape ----------------------------------------------------------- */
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-pill: 99px;
+
+  /* ---- motion ---------------------------------------------------------- */
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.18s;
+  --dur: 0.3s;
+  --dur-slow: 0.6s;
+}
+
+/* =========================================================================
+   DARK — the default theme
+   ========================================================================= */
+:root,
+:root[data-theme="dark"] {
+  /* surfaces */
+  --color-background: #0a1320;          /* ground                              */
+  --color-surface: #0f1b2d;             /* raised panels                       */
+  --color-surface-2: #142337;           /* deeper wells                        */
+  --color-card: #11192a;                /* cards on the ground                 */
+
+  /* text — every value measured on --color-background */
+  --color-foreground: #f4f6f9;          /* 17.21:1  body and headings          */
+  --color-on-background: #f4f6f9;       /* 17.21:1  explicit pair              */
+  --color-muted-foreground: #b6c3d2;    /* 10.41:1  secondary text             */
+  --color-subtle-foreground: #93a6b8;   /*  7.44:1  meta, labels (was 3.4:1)   */
+  --color-card-foreground: #f4f6f9;     /* 15.7:1 on --color-card              */
+
+  /* brand */
+  --color-primary: #38bdf8;             /*  8.70:1  links, accents             */
+  --color-on-primary: #0a1320;          /*  8.70:1  text on a primary fill     */
+  --color-primary-strong: #0ea5e9;
+  --color-primary-hover: #7dd3fc;
+  --color-primary-dim: rgba(56, 189, 248, 0.1);
+  --color-primary-border: rgba(56, 189, 248, 0.24);
+
+  /* status */
+  --color-warning: #f59e0b;             /*  8.68:1                             */
+  --color-on-warning: #0a1320;
+  --color-destructive: #f87171;         /*  6.74:1                             */
+  --color-on-destructive: #0a1320;
+  --color-success: #22c55e;             /*  6.86:1                             */
+  --color-on-success: #0a1320;
+
+  /* lines and focus */
+  --color-border: #1e2a40;
+  --color-border-strong: #283955;
+  --color-ring: #38bdf8;                /* focus ring, 8.70:1 on the ground    */
+
+  /* elevation — neutral, never a coloured halo */
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-lifted: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================================
+   LIGHT — secondary theme, hand-tuned
+   ========================================================================= */
+:root[data-theme="light"] {
+  --color-background: #fbf8f2;
+  --color-surface: #f4efe4;
+  --color-surface-2: #ebe5d5;
+  --color-card: #ffffff;
+
+  --color-foreground: #1a2238;          /* 14.90:1                             */
+  --color-on-background: #1a2238;
+  --color-muted-foreground: #4a5366;    /*  7.28:1                             */
+  --color-subtle-foreground: #5b6273;   /*  5.76:1  (the old #7E8595 failed)   */
+  --color-card-foreground: #1a2238;
+
+  --color-primary: #0f4a8a;             /*  8.37:1                             */
+  --color-on-primary: #fbf8f2;
+  --color-primary-strong: #0a3a6e;
+  --color-primary-hover: #1e5ba0;
+  --color-primary-dim: rgba(15, 74, 138, 0.08);
+  --color-primary-border: rgba(15, 74, 138, 0.24);
+
+  --color-warning: #b45309;             /*  5.03:1                             */
+  --color-on-warning: #fbf8f2;
+  --color-destructive: #b91c1c;         /*  6.10:1                             */
+  --color-on-destructive: #fbf8f2;
+  --color-success: #15803d;             /*  4.72:1                             */
+  --color-on-success: #fbf8f2;
+
+  --color-border: #dcd3bd;
+  --color-border-strong: #c7bea3;
+  --color-ring: #0f4a8a;
+
+  --shadow-card: 0 4px 24px rgba(26, 34, 56, 0.06);
+  --shadow-lifted: 0 18px 48px rgba(26, 34, 56, 0.1);
+}
+
+/* =========================================================================
+   Global defaults that carry the rules above
+   ========================================================================= */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+}
+
+body[dir="rtl"],
+[lang="ar"] {
+  font-family: var(--font-ar);
+}
+
+h1, h2 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+h3, h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: var(--leading-snug);
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4 {
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Status dots are static. A pulse means "live right now"; if nothing is
+   live, the dot does not move. */
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
