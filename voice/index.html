@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شكل المكالمة · A clinic call, recorded · the5vs</title>
+<meta name="description" content="تسجيل لمكالمة عيادة أسنان: استقبال صوتي بيحجز ويجاوب، وأماكن توقفه. عيادة وهمية، مش خط حقيقي. A recorded demo call from a fictional dental clinic.">
+<style>
+  :root{
+    --bg:#0A1320; --panel:#0F1B2D; --elev:#11192A; --line:#1E2A40; --line-2:#283955;
+    --text:#F4F6F9; --dim:#B6C3D2; --mute:#7C8AA0; --accent:#38BDF8; --accent-dim:rgba(56,189,248,.10);
+    --amber:#F59E0B; --amber-dim:rgba(245,158,11,.12);
+    --wrap:900px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    line-height:1.65;-webkit-text-size-adjust:100%}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+  header{padding:26px 0 10px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  h1{font-size:clamp(26px,5vw,40px);line-height:1.2;margin:8px 0 6px;font-weight:700}
+  .sub{color:var(--dim);font-size:17px;margin:0 0 4px}
+  .sub-en{color:var(--mute);font-size:14px;margin:0 0 18px;direction:ltr;text-align:left}
+  .banner{background:var(--amber-dim);border:1px solid rgba(245,158,11,.35);border-radius:10px;
+    padding:14px 16px;margin:18px 0 26px;color:#F6D9A6;font-size:15px}
+  .banner b{color:#FFD98A}
+  .banner .en{display:block;color:#C9A96A;font-size:13px;margin-top:6px;direction:ltr;text-align:left}
+  section{padding:8px 0 26px;border-bottom:1px solid var(--line)}
+  h2{font-size:20px;margin:22px 0 4px}
+  .h2-en{font-size:13px;color:var(--mute);margin:0 0 14px;direction:ltr;text-align:left;letter-spacing:.04em;text-transform:uppercase}
+  audio{width:100%;margin:6px 0 8px}
+  .player{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 18px;color:var(--mute);font-size:13px;margin-top:6px}
+  .meta span{white-space:nowrap}
+  ol.script{list-style:none;margin:0;padding:0}
+  ol.script li{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+  ol.script li:last-child{border-bottom:0}
+  .who{font-size:12px;color:var(--mute);padding-top:3px}
+  .who.r{color:var(--accent)}
+  .ar{font-size:17px;margin:0}
+  .tr{font-size:13px;color:var(--mute);margin:3px 0 0;direction:ltr;text-align:left}
+  .hand{background:var(--accent-dim);border-inline-start:3px solid var(--accent);border-radius:8px;padding:10px 12px}
+  ul.rules{margin:8px 0 0;padding-inline-start:20px}
+  ul.rules li{margin:7px 0}
+  ul.rules .en{display:block;color:var(--mute);font-size:13px;direction:ltr;text-align:left}
+  .stop{margin:16px 0 0;padding:14px 16px;background:var(--elev);border:1px solid var(--line-2);border-radius:10px}
+  .stop h3{margin:0 0 6px;font-size:15px;color:var(--amber)}
+  .stop p{margin:0;color:var(--dim);font-size:15px}
+  .stop .en{display:block;color:var(--mute);font-size:13px;margin-top:6px;direction:ltr;text-align:left}
+  footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
+  footer a{color:var(--dim)}
+  @media (max-width:480px){
+    ol.script li{grid-template-columns:64px 1fr;gap:8px}
+    .ar{font-size:16px}
+    .sub{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">the5vs · عروض حية</div>
+  <h1>شكل المكالمة</h1>
+  <p class="sub">تسجيل دقيقة ونص لمكالمة عيادة أسنان: المريض بيحجز، ويسأل، والاستقبال بيرد ويحجز ويأكد.</p>
+  <p class="sub-en">A 97 second recording of a dental clinic reception answering a patient: booking, a question it will not answer, and a clean handoff to a person.</p>
+</header>
+
+<div class="banner">
+  <b>ده تسجيل، مش مكالمة حية.</b> عيادة المرجان لطب الأسنان عيادة وهمية، والناس والأسعار فيها مختلقة. ده مش خط أي عيادة حقيقية، ومش متوصل بأي عيادة.
+  <span class="en"><b>This is a recording, not a live call.</b> Al Morgan Dental is invented, and so are the people in it. It is not any real clinic's line and it is not connected to one.</span>
+</div>
+
+<section>
+  <h2>اسمع المكالمة</h2>
+  <p class="h2-en">Listen</p>
+  <div class="player">
+    <audio controls preload="metadata" src="call.mp3">
+      متصفحك مش بيدعم تشغيل الصوت. <a href="call.mp3">حمّل الملف</a>.
+    </audio>
+    <div class="meta">
+      <span>المدة 1:37</span>
+      <span>مصري · Egyptian Arabic</span>
+      <span>تسجيل · recorded</span>
+      <span><a href="call.mp3" download>تحميل · download</a></span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>المكالمة مكتوبة</h2>
+  <p class="h2-en">The call, line by line</p>
+  <ol class="script">
+    <li><span class="who">تمهيد</span><div><p class="ar">تسجيل تجريبي لمساعد استقبال صوتي. العيادة اللي في التسجيل وهمية، وده مش خط أي عيادة حقيقية.</p><p class="tr">A recorded demo of a voice reception assistant. The clinic in it is invented, and it is not any real clinic's line.</p></div></li>
+    <li><span class="who r">الاستقبال</span><div><p class="ar">عيادة المرجان لطب الأسنان، أهلاً بيك.</p><p class="tr">Al Morgan Dental, welcome.</p></div></li>
+    <li><span class="who">المريض</span><div><p class="ar">أهلاً، عايز أحجز كشف.</p><p class="tr">Hi, I want to book a check-up.</p></div></li>
+    <li><span class="who r">الاستقبال</span><div><p class="ar">تحت أمرك. عندنا فرعين، المهندسين ومدينة نصر. تحب في أنهي واحد؟</p><p class="tr">Of course. We have two branches, Mohandessin and Nasr City. Which one?</p></div></li>
+    <li><span class="who">المريض</span><div><p class="ar">مدينة نصر.</p><p class="tr">Nasr City.</p></div></li>
+    <li><span class="who r">الاستقبال</span><div><p class="ar">تمام. تحب بكره الصبح ولا بعد الضهر؟</p><p class="tr">Fine. Tomorrow morning or the afternoon?</p></div></li>
+    <li><span class="who">المريض</span><div><p class="ar">بعد الشغل، حوالي ستة.</p><p class="tr">After work, around six.</p></div></li>
+    <li><span class="who r">الاستقبال</span><div><p class="ar">لحظة أشوف الجدول... أيوه، ستة ونص فاضية. ينفع معاك؟</p><p class="tr">One moment, let me check the diary... yes, half past six is free. Does that work?</p></div></li>
+    <li><span class="who">المريض</span><div><p class="ar">ينفع.</p><p class="tr">That works.</p></div></li>
+    <li><span class="who r">الاستقبال</span><div><p class="ar">طيب، الكشف عام ولا في شكوى معينة؟</p><p class="tr">Is this a general check-up or a specific complaint?</p></div></li>
+    <li><span class="who">المريض</span><div><p class="ar">ضرس بيوجعني من يومين.</p><p class="tr">A tooth has been hurting for two days.</p></div></li>
+    <li class="hand"><span class="who r">الاستقبال</span><div><p class="ar">سلامتك. الوجع محتاج الدكتور يشوفه، وأنا مش هقدر أقولك السبب من غير فحص. هسجلك كشف بكره، ولو الوجع زاد قبل كده كلمنا على طول.</p><p class="tr">I hope it settles. Pain needs the doctor to look at it, and I cannot tell you the cause without an examination. I will book you in for tomorrow, and if the pain gets worse before then, call us straight away.</p></div></li>
+    <li><span class="who">المريض</span><div><p class="ar">تمام.</p><p class="tr">Okay.</p></div></li>
+    <li><span class="who r">الاستقبال</span><div><p class="ar">ممكن اسم حضرتك؟</p><p class="tr">May I have your name?</p></div></li>
+    <li><span class="who">المريض</span><div><p class="ar">أحمد فتحي.</p><p class="tr">Ahmed Fathy.</p></div></li>
+    <li><span class="who r">الاستقبال</span><div><p class="ar">تمام يا أستاذ أحمد. ميعادك بكره ستة ونص في فرع مدينة نصر، كشف. صح كده؟</p><p class="tr">Thank you Mr Ahmed. Tomorrow at half past six, Nasr City branch, a check-up. Is that right?</p></div></li>
+    <li><span class="who">المريض</span><div><p class="ar">صح.</p><p class="tr">That's right.</p></div></li>
+    <li><span class="who r">الاستقبال</span><div><p class="ar">هبعتلك التأكيد على الواتساب على نفس الرقم اللي بتتكلم منه.</p><p class="tr">I will send the confirmation on WhatsApp to the number you are calling from.</p></div></li>
+    <li><span class="who">المريض</span><div><p class="ar">طيب، سؤال أخير. أنا كنت عامل حشو عندكم الشهر اللي فات ولسه حاسس بوجع.</p><p class="tr">One last thing. I had a filling with you last month and it still hurts.</p></div></li>
+    <li class="hand"><span class="who r">الاستقبال</span><div><p class="ar">آسفة على ده. الحالة دي الفريق الطبي هو اللي يرد عليها، مش أنا. هسجل ملاحظتك ورقمك، وحد من الفريق هيكلمك النهارده.</p><p class="tr">I am sorry about that. This one is for the clinical team, not for me. I will log your note and your number, and someone from the team will call you today.</p></div></li>
+    <li><span class="who">المريض</span><div><p class="ar">تمام، شكراً.</p><p class="tr">Alright, thank you.</p></div></li>
+    <li><span class="who r">الاستقبال</span><div><p class="ar">تحت أمرك في أي حاجة تانية؟</p><p class="tr">Anything else I can help with?</p></div></li>
+    <li><span class="who">المريض</span><div><p class="ar">لا، سلام.</p><p class="tr">No, goodbye.</p></div></li>
+    <li><span class="who r">الاستقبال</span><div><p class="ar">سلام، وربنا يشفي حضرتك.</p><p class="tr">Goodbye, and I hope it feels better soon.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>القواعد اللي بيمشي عليها</h2>
+  <p class="h2-en">The rules it follows</p>
+  <ul class="rules">
+    <li>بيجاوب من قائمة ثابتة العيادة هي اللي بتديها: الخدمات والفروع والمواعيد. مش بيخترع.
+      <span class="en">It answers from a fixed list the clinic provides: services, branches, hours. It does not improvise.</span></li>
+    <li>مش بيدي نصيحة طبية ولا بيشخص. أي وجع أو حالة مستعجلة بتتحول لطبيب أو لشخص.
+      <span class="en">It gives no medical advice and does not diagnose. Pain or anything urgent goes to the doctor or a person.</span></li>
+    <li>بيسجل طلب حجز برقم مرجعي. التأكيد النهائي من شخص، مش من المساعد.
+      <span class="en">It records a booking request with a reference. A person gives the final confirmation, not the assistant.</span></li>
+    <li>لو السؤال خارج اللي اتدرب عليه، بيقول إنه مش هيعرف يرد ويحوّله لشخص، مش بيحاول.
+      <span class="en">If a question falls outside what it was built for, it says so and hands over, instead of trying.</span></li>
+    <li>بيقول إنه مساعد لو حد سأل. مش بيدّعي إنه موظف.
+      <span class="en">It says it is an assistant when asked. It does not pretend to be a member of staff.</span></li>
+  </ul>
+
+  <div class="stop">
+    <h3>مكانين بيوقف فيهم ويسلّم لشخص</h3>
+    <p>سؤال طبي أو وجع: بيرد رد آمن ويحجز، ومبيديش سبب ولا علاج. وشكوى أو حاجة خارج قواعده: بيسجلها ويوعد إن حد من الفريق يكلم.</p>
+    <span class="en">Two handoffs, both in the recording: a medical question (a safe reply and a booking, no cause and no treatment), and a complaint or anything outside its rules (logged, with a person promised the same day).</span>
+  </div>
+</section>
+
+<section>
+  <h2>وده مش إيه</h2>
+  <p class="h2-en">What this is not</p>
+  <ul class="rules">
+    <li>مش خط حي ولا رقم عيادة، والتسجيل مش مكالمة حقيقية.
+      <span class="en">Not a live line and not a clinic's number. The recording is not a real call.</span></li>
+    <li>مش متوصل بنظام عيادة ولا تقويم ولا رقم واتساب حقيقي.
+      <span class="en">Not connected to a clinic system, a calendar or a real WhatsApp number.</span></li>
+    <li>مفيش سعر في التسجيل، ولا سعر على الصفحة دي. السعر بيتحدد مع كل عيادة على حدة.
+      <span class="en">No price in the recording and none on this page. Pricing is set with each clinic.</span></li>
+  </ul>
+</section>
+
+<footer>
+  <p>من <a href="https://mohamed-oda245.github.io/the5vs-work/">the5vs</a> · <a href="mailto:the5vs@outlook.com">the5vs@outlook.com</a></p>
+  <p style="direction:ltr;text-align:left;font-size:13px">Built by the5vs. Fictional clinic, invented people, no real line.</p>
+</footer>
+
+</div>
+</body>
+</html>
