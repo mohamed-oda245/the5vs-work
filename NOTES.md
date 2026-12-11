@@ -27,3 +27,11 @@ serves should point at them: a correction there is not ours to make.
 The logo, the Book a Call buttons and the footer site and service links point at
 the5vs.netlify.app on purpose. They were restored in 82dfe73 after the client results
 on the marketing site were confirmed by the owner.
+
+## The smooth-scroll library stays out
+
+The page used to load lenis from cdnjs at version 1.0.42, which cdnjs does not
+have: the URL answered 404 on every visit, so smooth scrolling never ran and the
+page always scrolled natively. The tag and its init call were removed in 4b01718.
+It was left out on purpose, not broken: do not add a scroll-hijacking library back
+to this page.
