@@ -23,7 +23,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.0.42/lenis.min.js" defer></script>
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
 
 <style>
 /* =========================================================
@@ -1579,11 +1578,11 @@ body.rtl .float-wa{right:auto;left:1.6rem}
         <svg class="theme-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
       <button class="icon-btn lang-btn" id="lang-btn" aria-label="Toggle language">
-        <i data-lucide="globe"></i><span id="lang-label">عر</span>
+        <svg class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg><span id="lang-label">عر</span>
       </button>
       <a href="mailto:the5vs@outlook.com" class="btn-primary">
         <span class="en">Book a Call</span><span class="ar">احجز مكالمة</span>
-        <i class="btn-arrow" data-lucide="arrow-right"></i>
+        <svg class="btn-arrow lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
       </a>
       <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
@@ -1771,10 +1770,10 @@ body.rtl .float-wa{right:auto;left:1.6rem}
     <div class="port-cta-buttons">
       <a href="mailto:the5vs@outlook.com" class="btn-primary">
         <span class="en">Book a free call</span><span class="ar">احجز مكالمة مجانية</span>
-        <i class="btn-arrow" data-lucide="arrow-right"></i>
+        <svg class="btn-arrow lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
       </a>
       <a href="https://wa.me/201552669559?text=Hi%20The5Vs%20team%2C%20I%20saw%20your%20demos." target="_blank" rel="noopener" class="btn-ghost">
-        <i data-lucide="message-circle"></i>
+        <svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> </svg>
         <span class="en">Chat on WhatsApp</span><span class="ar">واتساب</span>
       </a>
     </div>
@@ -1847,7 +1846,6 @@ body.rtl .float-wa{right:auto;left:1.6rem}
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('year').textContent = new Date().getFullYear();
-  if (window.lucide) lucide.createIcons();
   initTheme(); initLanguage(); initCursor(); initScrollProgress(); initNavbar(); initReveal(); initLenis(); initMobileMenu();
 });
 /* THEME */
