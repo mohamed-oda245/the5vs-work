@@ -47,7 +47,7 @@
    Hallmark · dismissed 58 · every section carries one fact a buyer asks for and each demo row was cut to a line; the total is the whole argument, not a screen
    Hallmark · answered F1 · the owner writes straight quotes, so prose keeps them */
 /* Hallmark · dismissed 58 · each demo row was cut to one line and every section below the hero carries one fact a buyer asks for; the total is the whole argument, not one screen */
-/* Hallmark · dismissed 58 · the page carries five real demos, six FAQ answers and four named co-founders because a demo buyer asks those questions and trusts a name; 229 words in the 900px window at the contact and team band is dense but readable, and the owner takes that over losing the proof. A two-column demos grid was tried at 1100px and raised the count to 206, because the gate measures words per 900px of height */
+/* Hallmark · dismissed 58 · the page carries five real demos, eleven FAQ answers and five named co-founders because a demo buyer asks those questions and trusts a name; 358 words in the 900px window at the FAQ band is dense but readable, and the owner takes that over losing the proof. The owner's call this round: do not cut a fact to satisfy the gate. A two-column demos grid was tried at 1100px and raised the count to 206, because the gate measures words per 900px of height */
 /* Hallmark · waive 77 · each flagged section is a set of three or more rows, which is its mass · widening the prose past 75ch would break gate 25 */
 /* Hallmark · answered F1 · the owner writes straight quotes, so prose keeps them */
 @font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-400_700-latin.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
@@ -172,32 +172,7 @@ figure.still{margin:0}
 .featured{display:grid;gap:24px;align-items:start}
 @media(min-width:820px){.featured{grid-template-columns:minmax(0,1fr);gap:32px}}
 .featured img{width:100%;height:auto;max-height:440px;object-fit:cover;object-position:top center;border-radius:14px;display:block}
-.desk-card{display:none}
-@media(max-width:600px){
-  /* The still is the desk screen at 1034px wide; on a phone it renders 350x126 and the card inside is
-     about five pixels of type. The card itself is set in HTML at phone size instead. */
-  .desk-shot .desk-wide{display:none}
-  .desk-card{display:grid;gap:12px;background:#0E1B1C;border:1px solid #1F3A37;border-radius:16px;padding:18px;
-    color:#EEF3F2;font-family:'Plex Arabic','Source Sans 3',system-ui,sans-serif;direction:rtl}
-  .dc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .dc-id{font:500 13px/1 'Source Sans 3',ui-monospace,monospace;color:#8FA6A3;letter-spacing:.02em}
-  .dc-state{font-size:12.5px;font-weight:600;color:#E9C27B;border:1px solid #6E5730;background:#241E14;border-radius:999px;padding:5px 12px}
-  .dc-who{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:17px}
-  .dc-who b{font-weight:600}
-  .dc-who span{font:500 15px/1 'Source Sans 3',ui-monospace,monospace;color:#D6E2E0}
-  .dc-fields{display:grid;gap:10px;margin:4px 0 2px;padding:12px 0 0;border-top:1px solid #1F3A37}
-  .dc-fields div{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-  .dc-fields dt{font-size:12.5px;color:#8FA6A3}
-  .dc-fields dd{margin:0;font-size:14.5px;text-align:left}
-  .dc-confirm{display:block;text-align:center;background:#4FD1B4;color:#0B2420;font-weight:600;font-size:15px;
-    border-radius:10px;padding:12px 16px;margin-top:4px}
-  .dc-note{margin:2px 0 0;font-size:11.5px;line-height:1.45;color:#8FA6A3}
-  /* English view: same card, English labels and label-values, left to right, page type. The customer
-     name and the mobile stay as they are, because those are the invented booking data. */
-  html[data-lang="en"] .desk-card{direction:ltr;font-family:'Source Sans 3',system-ui,sans-serif}
-  html[data-lang="en"] .dc-fields dd{text-align:right}
-  html[data-lang="en"] .dc-id{order:-1}
-}
+.card-mirror{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--muted);max-width:78ch}
 .featured .demo-body{max-width:78ch}
 .featured h3{font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);font-family:var(--f-display);font-weight:500}
 .demo-body{display:grid;gap:16px;max-width:78ch}
@@ -382,23 +357,11 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
     </div>
 
     <div class="featured">
-      <div class="desk-shot">
-        <img class="desk-wide" src="assets/desk-booking-wide.webp" width="1034" height="372" loading="lazy" alt="The booking card that lands on the clinic desk screen: DC-4199, name, mobile, whitening, Nasr City branch, tomorrow at 11, from WhatsApp, waiting for the desk to confirm.">
-        <!-- On a phone the desk capture is unreadable as a still, so the same card is set in the page's own
-             type and scaled with the viewport. Same content as the capture, invented data, labelled below. -->
-        <div class="desk-card" role="img" aria-label="The booking card that lands on the clinic desk screen: DC-4199, Ahmed, 01012345678, whitening, Nasr City branch, tomorrow at 11, from WhatsApp, waiting for the desk to confirm. A demo card with invented data.">
-          <div class="dc-top"><span class="dc-id">DC-4199</span><span class="dc-state"><span class="en">Waiting for confirmation</span><span class="ar">بانتظار التأكيد</span></span></div>
-          <div class="dc-who"><b>أحمد</b><span dir="ltr">01012345678</span></div>
-          <dl class="dc-fields">
-            <div><dt><span class="en">Service</span><span class="ar">الخدمة</span></dt><dd><span class="en">Whitening</span><span class="ar">تبييض الأسنان</span></dd></div>
-            <div><dt><span class="en">Day and time</span><span class="ar">اليوم والوقت</span></dt><dd><span class="en">Tomorrow, 11 am</span><span class="ar">بكره — 11 الصبح</span></dd></div>
-            <div><dt><span class="en">Branch</span><span class="ar">الفرع</span></dt><dd><span class="en">Nasr City, 25 Abbas El-Akkad St</span><span class="ar">مدينة نصر - 25 شارع عباس العقاد</span></dd></div>
-            <div><dt><span class="en">Coming from</span><span class="ar">جاي من</span></dt><dd><span class="en">WhatsApp</span><span class="ar">واتساب</span></dd></div>
-          </dl>
-          <span class="dc-confirm"><span class="en">Confirm the appointment</span><span class="ar">تأكيد الميعاد</span></span>
-          <p class="dc-note"><span class="en">Demo card, invented data: not a client, and nothing here reaches a real number. The same assistant answers in Arabic and English.</span><span class="ar">كارت تجريبي على بيانات متخيلة: مش عميل، ومفيش حاجة هنا بتوصل لرقم حقيقي.</span></p>
-        </div>
-      </div>
+      <picture>
+        <source media="(max-width:600px)" srcset="assets/desk-booking-card.webp">
+        <img src="assets/desk-booking-wide.webp" width="1034" height="372" loading="lazy" alt="The booking card that lands on the clinic desk screen: DC-4199, name, mobile, whitening, Nasr City branch, tomorrow at 11, from WhatsApp, waiting for the desk to confirm.">
+      </picture>
+      <p class="card-mirror en">The same card, in words: DC-4199, waiting for the desk to confirm. Ahmed, 01012345678. Whitening. Nasr City branch, 25 Abbas El Akkad St. Tomorrow at 11 am. Came in on WhatsApp.</p>
       <div class="demo-body">
         <div>
           <h3><span class="en">A clinic front desk on WhatsApp</span><span class="ar">استقبال عيادة على واتساب</span></h3>
@@ -536,6 +499,26 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
       <div class="a"><span class="en">One WhatsApp number with one assistant on it, your price and service list, booking requests to your desk or your phone, Arabic and English, and changes to the list when your prices change.</span><span class="ar">رقم واتساب واحد عليه مساعد واحد، وقائمة أسعارك وخدماتك، وطلبات الحجز على المكتب أو الموبايل، بالعربي والإنجليزي، وتعديل القائمة لما أسعارك تتغير.</span></div>
     </details>
     <details>
+      <summary><span class="en">Who pays for the WhatsApp Business account?</span><span class="ar">مين بيدفع للواتساب بيزنس؟</span></summary>
+      <div class="a"><span class="en">You do. The account is in your name with your card on it, so Meta charges you for each message it delivers to your customers, and the messages they send you are free.</span><span class="ar">إنت. الحساب باسمك والكارت بتاعك عليه، فالميتا بتحاسبك على كل رسالة بتوصل لعميلك، والرسائل اللي هو بيبعتهالك مجانية.</span></div>
+    </details>
+    <details>
+      <summary><span class="en">Do I keep my number?</span><span class="ar">الرقم بيفضل معايا؟</span></summary>
+      <div class="a"><span class="en">Yes, the number stays yours. If it is already on WhatsApp we take it off the app and verify it once, and after that the assistant answers on it.</span><span class="ar">أيوه، الرقم بتاعك. لو هو على واتساب أصلاً بنشيله من التطبيق ونأكده مرة واحدة، وبعدها المساعد بيرد عليه.</span></div>
+    </details>
+    <details>
+      <summary><span class="en">Is there a contract?</span><span class="ar">في عقد؟</span></summary>
+      <div class="a"><span class="en">No lock-in. The assistant is month to month and you stop it with a month's notice, and custom work runs on a fixed quote we agree before we start.</span><span class="ar">مفيش ارتباط. المساعد شهري وبتوقفه بإشعار شهر، والشغل المخصص بأسعار ثابتة بنتفق عليها قبل ما نبدأ.</span></div>
+    </details>
+    <details>
+      <summary><span class="en">What if I stop paying?</span><span class="ar">ولو وقفت الدفع؟</span></summary>
+      <div class="a"><span class="en">It stops at the end of the month you paid for, and we keep the setup for 30 days, so coming back costs only the next month.</span><span class="ar">بيوقف في آخر الشهر اللي دفعته، وبنحفظ التجهيز 30 يوم، فلو رجعت مش بتدفع غير الشهر الجديد.</span></div>
+    </details>
+    <details>
+      <summary><span class="en">If I leave, whose is the data?</span><span class="ar">لو مشيت، البيانات بتاع مين؟</span></summary>
+      <div class="a"><span class="en">Yours. The account, the number, your price list and the conversations stay with you, and we hand over the setup if you ask for it.</span><span class="ar">بتاعتك. الحساب والرقم وقائمة أسعارك والمحادثات بتفضل معاك، وبنبعتلك التجهيز لو طلبته.</span></div>
+    </details>
+    <details>
       <summary><span class="en">How many price changes a month?</span><span class="ar">كام تعديل في الأسعار في الشهر؟</span></summary>
       <div class="a"><span class="en">As many as your prices change. Editing the list is part of the monthly fee, and the assistant only answers from the list you last approved.</span><span class="ar">قد ما أسعارك تتغير. تعديل القائمة داخل السعر الشهري، والمساعد بيجاوب من آخر قائمة إنت وافقت عليها.</span></div>
     </details>
@@ -580,6 +563,7 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
         
         <ul class="people">
           <li><a href="https://www.linkedin.com/in/mohamed-essam-ouda" target="_blank" rel="noopener">Mohamed Ouda</a><span><span class="en">Co-founder and CEO. On the calls, and owns client strategy.</span><span class="ar">مؤسس مشارك والمدير التنفيذي. بيكلم العملاء وبيمسك الاستراتيجية.</span></span></li>
+          <li><a href="https://www.linkedin.com/in/abdelrahma-fouad-b07132321" target="_blank" rel="noopener">Abdelrahman Fouad</a><span><span class="en">Co-founder and CTO. Owns the engineering.</span><span class="ar">مؤسس مشارك والمدير التقني. بيمسك الهندسة.</span></span></li>
           <li><a href="https://www.linkedin.com/in/ziad-sherif-fawzy" target="_blank" rel="noopener">Ziad Sherif</a><span><span class="en">Co-founder and COO. Runs operations.</span><span class="ar">مؤسس مشارك ومدير التشغيل. بيمسك العمليات.</span></span></li>
           <li><a href="https://www.linkedin.com/in/kerolos-thabet-51b2883a1" target="_blank" rel="noopener">Kerolos Thabet</a><span><span class="en">Co-founder and Head of Delivery. Leads what reaches you.</span><span class="ar">مؤسس مشارك ورئيس التسليم. بيمسك اللي بيوصلك.</span></span></li>
           <li><a href="https://www.linkedin.com/in/faisal-alahmadi-44145b323" target="_blank" rel="noopener">Faisal Alahmadi</a><span><span class="en">Co-founder and CMO. Analytics and marketing.</span><span class="ar">مؤسس مشارك ومدير التسويق. التحليلات والتسويق.</span></span></li>

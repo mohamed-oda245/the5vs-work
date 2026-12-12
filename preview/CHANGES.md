@@ -26,9 +26,17 @@ Published as instructed: 1,500 EGP a month for the WhatsApp assistant, no setup 
 - The currency switcher: one price, in EGP.
 - The theme toggle: one palette.
 - Links to `the5vs.vercel.app`, `the5vs-work.vercel.app` and `the5vs.netlify.app`: `NOTES.md` says the netlify links were intended, but that site carries the same client claims.
-- The four co-founders' names and any photos: not recorded anywhere this rebuild could read. The team block says five co-founders and names Mohamed.
+- The co-founders' photos: nobody has confirmed a face for a public page, so the block carries names, roles and LinkedIn links only.
 
 ## Still to check before deploy
 
 - The Horizon Services 5.0 review is on the page as a rating and what it was for, with no invented quotation.
 - Franco-Arabic is not claimed; the assistant is described as Arabic and English.
+
+
+## Round 2
+
+- **Five co-founders named**, each with a role line and a LinkedIn link: Mohamed Ouda (CEO), Abdelrahman Fouad (CTO), Ziad Sherif (COO), Kerolos Thabet (Head of Delivery), Faisal Alahmadi (CMO). No photos.
+- **Five FAQ answers added**, in both languages, on the owner's policy: the WhatsApp Business account sits in the client's name with their card on it, so Meta's per-message charge lands on the client; the number stays the client's; month to month with a month's notice and a fixed quote for custom work; it stops at the end of the paid month and the setup is kept 30 days; the account, number, price list and conversations stay the client's.
+- **The booking card now has an English reading.** The demo's desk screen renders its labels in Arabic only (they are hard-coded in the demo page), so there is no English capture to take. Under the real capture the page prints the same card's fields in English, in one line, for the English reader.
+- Hallmark gate 58 still fails on the FAQ band: 358 words in the 900px window, recorded in the CSS stamp as a dismissal with the reason.
