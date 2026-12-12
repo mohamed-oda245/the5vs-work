@@ -172,6 +172,27 @@ figure.still{margin:0}
 .featured{display:grid;gap:24px;align-items:start}
 @media(min-width:820px){.featured{grid-template-columns:minmax(0,1fr);gap:32px}}
 .featured img{width:100%;height:auto;max-height:440px;object-fit:cover;object-position:top center;border-radius:14px;display:block}
+.desk-card{display:none}
+@media(max-width:600px){
+  /* The still is the desk screen at 1034px wide; on a phone it renders 350x126 and the card inside is
+     about five pixels of type. The card itself is set in HTML at phone size instead. */
+  .desk-shot .desk-wide{display:none}
+  .desk-card{display:grid;gap:12px;background:#0E1B1C;border:1px solid #1F3A37;border-radius:16px;padding:18px;
+    color:#EEF3F2;font-family:'Plex Arabic','Source Sans 3',system-ui,sans-serif;direction:rtl}
+  .dc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .dc-id{font:500 13px/1 'Source Sans 3',ui-monospace,monospace;color:#8FA6A3;letter-spacing:.02em}
+  .dc-state{font-size:12.5px;font-weight:600;color:#E9C27B;border:1px solid #6E5730;background:#241E14;border-radius:999px;padding:5px 12px}
+  .dc-who{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:17px}
+  .dc-who b{font-weight:600}
+  .dc-who span{font:500 15px/1 'Source Sans 3',ui-monospace,monospace;color:#D6E2E0}
+  .dc-fields{display:grid;gap:10px;margin:4px 0 2px;padding:12px 0 0;border-top:1px solid #1F3A37}
+  .dc-fields div{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+  .dc-fields dt{font-size:12.5px;color:#8FA6A3}
+  .dc-fields dd{margin:0;font-size:14.5px;text-align:left}
+  .dc-confirm{display:block;text-align:center;background:#4FD1B4;color:#0B2420;font-weight:600;font-size:15px;
+    border-radius:10px;padding:12px 16px;margin-top:4px}
+  .dc-note{margin:2px 0 0;font-size:11.5px;line-height:1.45;color:#8FA6A3}
+}
 .featured .demo-body{max-width:78ch}
 .featured h3{font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);font-family:var(--f-display);font-weight:500}
 .demo-body{display:grid;gap:16px;max-width:78ch}
@@ -356,10 +377,23 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
     </div>
 
     <div class="featured">
-      <picture>
-        <source media="(max-width:600px)" srcset="assets/desk-booking-card.webp">
-        <img src="assets/desk-booking-wide.webp" width="1034" height="372" loading="lazy" alt="The booking card that lands on the clinic desk screen: DC-4199, name, mobile, whitening, Nasr City branch, tomorrow at 11, from WhatsApp, waiting for the desk to confirm.">
-      </picture>
+      <div class="desk-shot">
+        <img class="desk-wide" src="assets/desk-booking-wide.webp" width="1034" height="372" loading="lazy" alt="The booking card that lands on the clinic desk screen: DC-4199, name, mobile, whitening, Nasr City branch, tomorrow at 11, from WhatsApp, waiting for the desk to confirm.">
+        <!-- On a phone the desk capture is unreadable as a still, so the same card is set in the page's own
+             type and scaled with the viewport. Same content as the capture, invented data, labelled below. -->
+        <div class="desk-card" role="img" aria-label="The booking card that lands on the clinic desk screen: DC-4199, Ahmed, 01012345678, whitening, Nasr City branch, tomorrow at 11, from WhatsApp, waiting for the desk to confirm. A demo card with invented data.">
+          <div class="dc-top"><span class="dc-id">DC-4199</span><span class="dc-state">بانتظار التأكيد</span></div>
+          <div class="dc-who"><b>أحمد</b><span dir="ltr">01012345678</span></div>
+          <dl class="dc-fields">
+            <div><dt>الخدمة</dt><dd>تبييض الأسنان</dd></div>
+            <div><dt>اليوم والوقت</dt><dd>بكره — 11 الصبح</dd></div>
+            <div><dt>الفرع</dt><dd>مدينة نصر - 25 شارع عباس العقاد</dd></div>
+            <div><dt>جاي من</dt><dd>واتساب</dd></div>
+          </dl>
+          <span class="dc-confirm">تأكيد الميعاد</span>
+          <p class="dc-note"><span class="en">Demo card, invented data: not a client, and nothing here reaches a real number.</span><span class="ar">كارت تجريبي على بيانات متخيلة: مش عميل، ومفيش حاجة هنا بتوصل لرقم حقيقي.</span></p>
+        </div>
+      </div>
       <div class="demo-body">
         <div>
           <h3><span class="en">A clinic front desk on WhatsApp</span><span class="ar">استقبال عيادة على واتساب</span></h3>
