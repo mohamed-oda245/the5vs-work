@@ -47,7 +47,7 @@
    Hallmark · dismissed 58 · every section carries one fact a buyer asks for and each demo row was cut to a line; the total is the whole argument, not a screen
    Hallmark · answered F1 · the owner writes straight quotes, so prose keeps them */
 /* Hallmark · dismissed 58 · each demo row was cut to one line and every section below the hero carries one fact a buyer asks for; the total is the whole argument, not one screen */
-/* Hallmark · dismissed 58 · the page carries five real demos and a three-question FAQ because a demo buyer asks those questions; 194 words in a 900px window is dense but readable, and the owner takes that over losing the proof. A two-column demos grid was tried at 1100px and raised the count to 206, because the gate measures words per 900px of height */
+/* Hallmark · dismissed 58 · the page carries five real demos, six FAQ answers and four named co-founders because a demo buyer asks those questions and trusts a name; 229 words in the 900px window at the contact and team band is dense but readable, and the owner takes that over losing the proof. A two-column demos grid was tried at 1100px and raised the count to 206, because the gate measures words per 900px of height */
 /* Hallmark · waive 77 · each flagged section is a set of three or more rows, which is its mass · widening the prose past 75ch would break gate 25 */
 /* Hallmark · answered F1 · the owner writes straight quotes, so prose keeps them */
 @font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-400_700-latin.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
@@ -78,6 +78,7 @@
   --inverse-rule:rgba(237,231,218,.5);
   --hdr-bg:rgba(247,244,237,.97);
   --shadow:0 18px 44px rgba(23,26,25,.12);
+  --mask-ink:#000;
   --shadow-menu:0 18px 40px rgba(23,26,25,.12);
   --f-display:'Fraunces',Georgia,'Times New Roman',serif;
   --f-text:'Source Sans 3',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
@@ -123,7 +124,9 @@ nav.links{display:none;gap:24px}
 nav.links a{font-size:15px;color:var(--ink-2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 nav.links a:hover{color:var(--accent)}
 .hdr-act{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
-@media(min-width:880px){nav.links{display:flex;margin-inline-start:28px}}
+@media(min-width:740px){nav.links{display:flex;margin-inline-start:20px;gap:16px}nav.links a{font-size:14px}}
+@media(min-width:880px){nav.links{display:flex;margin-inline-start:28px;gap:24px}nav.links a{font-size:15px}}
+@media(min-width:740px) and (max-width:899px){.hero .still{max-width:420px;margin-inline:auto}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);font:600 15px/1 var(--f-text);text-decoration:none;cursor:pointer;white-space:nowrap}
 html[data-lang="ar"] .btn{font-family:var(--f-ar);font-size:15px}
 .btn:hover{background:var(--accent-2);border-color:var(--accent-2)}
@@ -154,7 +157,8 @@ section:first-of-type{border-top:0}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .hero-note{margin-top:16px;display:grid;gap:4px}
 figure.still{margin:0}
-.still img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:var(--shadow)}
+.still-link{display:block;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.still img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(to bottom,var(--mask-ink) 88%,transparent 100%);mask-image:linear-gradient(to bottom,var(--mask-ink) 88%,transparent 100%)}
 .still figcaption{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.5}
 .still figcaption a{color:var(--accent)}
 
@@ -175,7 +179,9 @@ figure.still{margin:0}
 .limits b{color:var(--ink);font-weight:600}
 .demo-list{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
 .demo-list li{padding:64px 0 16px;border-bottom:1px solid var(--line);display:grid;gap:8px}
-@media(min-width:820px){.demo-list li{grid-template-columns:250px 1fr;gap:32px;align-items:baseline}}
+.row-shot{width:100%;height:auto;max-height:280px;object-fit:cover;object-position:top center;border-radius:10px;display:block;border:1px solid var(--line)}
+.row-body{display:grid;gap:8px}
+@media(min-width:820px){.demo-list li{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start}}
 .demo-list h3{font-size:1rem}
 .demo-list p{color:var(--ink-2);font-size:15px;max-width:74ch}
 .demo-list .more{font-size:15px}
@@ -225,7 +231,11 @@ ul.ticks li::before{content:"";position:absolute;inset-inline-start:2px;top:9px;
 .quote .score{font:500 2rem/1 var(--f-display);color:var(--accent)}
 .quote p{margin-top:8px;font-size:15px;color:var(--ink-2)}
 .quote footer{margin-top:12px;font-size:14px;color:var(--muted)}
-.facts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--ink-2)}
+ul.people{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+ul.people li{display:grid;gap:2px}
+ul.people a{font-weight:600;color:var(--ink);text-decoration-color:var(--line-2);text-underline-offset:3px}
+ul.people a:hover{color:var(--accent)}
+ul.people span{font-size:15px;color:var(--ink-2)}
 
 /* faq */
 details{border-bottom:1px solid var(--line)}
@@ -264,7 +274,7 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 
 /* team block inside contact */
-.team-block{margin-top:56px;padding-top:48px;border-top:1px solid var(--line)}
+.team-block{max-width:var(--max);margin-inline:auto;margin-top:56px;padding:48px var(--gut) 0;border-top:1px solid var(--line)}
 .team-head{font:500 clamp(1.3rem,1.1rem + .8vw,1.7rem)/1.2 var(--f-display);letter-spacing:-.01em}
 .team{margin-top:16px;padding-top:0;border-top:0}
 </style>
@@ -297,19 +307,19 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
       <h1 class="rise"><span class="en">A WhatsApp assistant that answers in seconds.</span><span class="ar">مساعد واتساب بيرد في ثواني.</span></h1>
       <p class="lede rise rise-2"><span class="en">Five people in Cairo. We build the assistant around the prices and hours you already have.</span><span class="ar">إحنا خمسة في القاهرة. بنبني المساعد على الأسعار والمواعيد اللي عندك أصلاً.</span></p>
       <div class="cta-row rise rise-3">
-        <a class="btn" href="#contact"><span class="en">Book a 30-minute call</span><span class="ar">احجز مكالمة ٣٠ دقيقة</span></a>
+        <a class="btn" href="#contact"><span class="en">Book a 30-minute call</span><span class="ar">احجز مكالمة 30 دقيقة</span></a>
         <a class="btn btn-ghost" href="https://wa.me/201552669559" target="_blank" rel="noopener"><span class="en">or message us on WhatsApp</span><span class="ar">أو كلّمنا على واتساب</span></a>
       </div>
       <div class="hero-note meta rise rise-3">
-        <span class="en">Free, 30 minutes, and you see it working before you pay.</span><span class="ar">المكالمة مجانية، ٣٠ دقيقة، وبتشوفه شغال قبل ما تدفع.</span>
+        <span class="en">Free, 30 minutes, and you see it working before you pay.</span><span class="ar">المكالمة مجانية، 30 دقيقة، وبتشوفه شغال قبل ما تدفع.</span>
         <span class="en">Cairo, working in Egypt and the Gulf</span><span class="ar">القاهرة، وبنشتغل في مصر والخليج</span>
       </div>
     </div>
     <figure class="still rise rise-2">
-      <img src="assets/clinic-demo.webp" width="700" height="1080" loading="eager" alt="The clinic assistant on WhatsApp, mid-booking: it quotes EGP 3,500 for whitening, takes a branch, a day, a time, a name and a number, then writes the booking request to the desk screen.">
+      <a class="still-link" href="https://mohamed-oda245.github.io/the5vs-clinic-desk-demo/" target="_blank" rel="noopener" aria-label="Open the clinic assistant demo"><img src="assets/clinic-demo.webp" width="700" height="1080" loading="eager" alt="The clinic assistant on WhatsApp, mid-booking: it quotes EGP 3,500 for whitening, takes a branch, a day, a time, a name and a number, then writes the booking request to the desk screen."></a>
       <figcaption>
         <span class="en">The clinic assistant, mid-booking, on WhatsApp. A demo clinic with invented prices: not a client, and nothing it does reaches a real number. <a href="https://mohamed-oda245.github.io/the5vs-clinic-desk-demo/" target="_blank" rel="noopener">Try it in 30 seconds</a>.</span>
-        <span class="ar">مساعد العيادة وهو بيحجز على واتساب. عيادة وهمية بأسعار متخيلة: مش شغل عميل، ومفيش حاجة بيعملها بتوصل لحد حقيقي. <a href="https://mohamed-oda245.github.io/the5vs-clinic-desk-demo/" target="_blank" rel="noopener">جرّبه في ٣٠ ثانية</a>.</span>
+        <span class="ar">مساعد العيادة وهو بيحجز على واتساب. عيادة وهمية بأسعار متخيلة: مش شغل عميل، ومفيش حاجة بيعملها بتوصل لحد حقيقي. <a href="https://mohamed-oda245.github.io/the5vs-clinic-desk-demo/" target="_blank" rel="noopener">جرّبه في 30 ثانية</a>.</span>
       </figcaption>
     </figure>
   </div>
@@ -346,7 +356,10 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
     </div>
 
     <div class="featured">
-      <img src="assets/desk-booking.webp" width="1054" height="396" loading="lazy" alt="The booking card that lands on the clinic desk screen: DC-4199, name, mobile, whitening, Nasr City branch, tomorrow at 11, from WhatsApp, waiting for the desk to confirm.">
+      <picture>
+        <source media="(max-width:600px)" srcset="assets/desk-booking-card.webp">
+        <img src="assets/desk-booking-wide.webp" width="1034" height="372" loading="lazy" alt="The booking card that lands on the clinic desk screen: DC-4199, name, mobile, whitening, Nasr City branch, tomorrow at 11, from WhatsApp, waiting for the desk to confirm.">
+      </picture>
       <div class="demo-body">
         <div>
           <h3><span class="en">A clinic front desk on WhatsApp</span><span class="ar">استقبال عيادة على واتساب</span></h3>
@@ -359,26 +372,30 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
 
     <ul class="demo-list">
       <li>
-        <h3><span class="en">An office assistant for property enquiries</span><span class="ar">مساعد مكتب عقارات للاستفسارات</span></h3>
-        <p><span class="en">Ranks the office's own listings by budget, area and bedrooms, says why, then books a viewing. Invented listings; no office has used it. <a href="https://mohamed-oda245.github.io/the5vs-work/real-estate/" target="_blank" rel="noopener">Open it</a>.</span><span class="ar">بيرتب وحدات المكتب حسب الميزانية والمنطقة وعدد الغرف، ويقول السبب، ويحجز معاينة. وحدات متخيلة؛ مفيش مكتب استخدمه. <a href="https://mohamed-oda245.github.io/the5vs-work/real-estate/" target="_blank" rel="noopener">افتحه</a>.</span></p>
+        <img class="row-shot" src="assets/demo-property.webp" loading="lazy" alt="The property assistant demo page: the office assistant, what it does, and the button that opens it.">
+        <div class="row-body"><h3><span class="en">An office assistant for property enquiries</span><span class="ar">مساعد مكتب عقارات للاستفسارات</span></h3>
+        <p><span class="en">Ranks the office's own listings by budget, area and bedrooms, says why, then books a viewing. Invented listings; no office has used it. <a href="https://mohamed-oda245.github.io/the5vs-work/real-estate/" target="_blank" rel="noopener">Open it</a>.</span><span class="ar">بيرتب وحدات المكتب حسب الميزانية والمنطقة وعدد الغرف، ويقول السبب، ويحجز معاينة. وحدات متخيلة؛ مفيش مكتب استخدمه. <a href="https://mohamed-oda245.github.io/the5vs-work/real-estate/" target="_blank" rel="noopener">افتحه</a>.</span></p></div>
       </li>
       <li>
-        <h3><span class="en">ShiftRelay: the shift handover, written down</span><span class="ar">ShiftRelay: تسليم الشيفت مكتوب</span></h3>
-        <p><span class="en">Reads 43 open issues in two public trackers and writes the handover brief, with its queries printed on the page. Public data, read anonymously; it changes nothing. <a href="https://mohamed-oda245.github.io/shiftrelay/" target="_blank" rel="noopener">Open it</a>.</span><span class="ar">بيقرا ٤٣ مشكلة مفتوحة في تراكرين عامين وبيعمل تقرير التسليم، والاستعلامات مطبوعة على الصفحة. بيانات عامة من غير تسجيل، ومش بيغيّر حاجة. <a href="https://mohamed-oda245.github.io/shiftrelay/" target="_blank" rel="noopener">افتحه</a>.</span></p>
+        <img class="row-shot" src="assets/demo-shiftrelay.webp" loading="lazy" alt="The ShiftRelay brief: 36 issues stale, 10 unassigned, 13 untouched for over a year, and the four queries it used on the public tracker.">
+        <div class="row-body"><h3><span class="en">ShiftRelay: the shift handover, written down</span><span class="ar">ShiftRelay: تسليم الشيفت مكتوب</span></h3>
+        <p><span class="en">Reads 43 open issues in two public trackers and writes the handover brief, with its queries printed on the page. Public data, read anonymously; it changes nothing. <a href="https://mohamed-oda245.github.io/shiftrelay/" target="_blank" rel="noopener">Open it</a>.</span><span class="ar">بيقرا 43 مشكلة مفتوحة في تراكرين عامين وبيعمل تقرير التسليم، والاستعلامات مطبوعة على الصفحة. بيانات عامة من غير تسجيل، ومش بيغيّر حاجة. <a href="https://mohamed-oda245.github.io/shiftrelay/" target="_blank" rel="noopener">افتحه</a>.</span></p></div>
       </li>
       <li>
-        <h3><span class="en">A messy spreadsheet to a clean file and a dashboard</span><span class="ar">من جدول ملخبط لملف نظيف ولوحة</span></h3>
-        <p><span class="en">Paste a sheet, get a clean file and a dashboard, every change in a log. Runs in the browser tab; nothing is uploaded. <a href="https://mohamed-oda245.github.io/sheet-to-dashboard/" target="_blank" rel="noopener">Open it</a>.</span><span class="ar">الصق جدول، وتاخد ملف نظيف ولوحة، وكل تغيير في سجل. بيعمل جوّه التاب؛ مفيش حاجة بتترفع. <a href="https://mohamed-oda245.github.io/sheet-to-dashboard/" target="_blank" rel="noopener">افتحه</a>.</span></p>
+        <img class="row-shot" src="assets/demo-sheet.webp" loading="lazy" alt="The spreadsheet demo after a run: 17 rows kept, 14,210 price, a log of every change it made, and a chart.">
+        <div class="row-body"><h3><span class="en">A messy spreadsheet to a clean file and a dashboard</span><span class="ar">من جدول ملخبط لملف نظيف ولوحة</span></h3>
+        <p><span class="en">Paste a sheet, get a clean file and a dashboard, every change in a log. Runs in the browser tab; nothing is uploaded. <a href="https://mohamed-oda245.github.io/sheet-to-dashboard/" target="_blank" rel="noopener">Open it</a>.</span><span class="ar">الصق جدول، وتاخد ملف نظيف ولوحة، وكل تغيير في سجل. بيعمل جوّه التاب؛ مفيش حاجة بتترفع. <a href="https://mohamed-oda245.github.io/sheet-to-dashboard/" target="_blank" rel="noopener">افتحه</a>.</span></p></div>
       </li>
       <li>
-        <h3><span class="en">A product page ready to publish</span><span class="ar">صفحة منتج جاهزة للنشر</span></h3>
-        <p><span class="en">A name people search, six images on one background, attributes and a size table. Marked as a sample; nothing is for sale. <a href="https://mohamed-oda245.github.io/the5vs-work/abaya-sample.html" target="_blank" rel="noopener">Open it</a>.</span><span class="ar">اسم الناس بتبحث عنه، ست صور على خلفية واحدة، خصائص وجدول مقاسات. معلَّم كنموذج؛ مفيش حاجة للبيع. <a href="https://mohamed-oda245.github.io/the5vs-work/abaya-sample.html" target="_blank" rel="noopener">افتحه</a>.</span></p>
+        <img class="row-shot" src="assets/demo-product.webp" loading="lazy" alt="The size table from the product-page sample: five sizes across six measurements.">
+        <div class="row-body"><h3><span class="en">A product page ready to publish</span><span class="ar">صفحة منتج جاهزة للنشر</span></h3>
+        <p><span class="en">A name people search, six images on one background, attributes and a size table. Marked as a sample; nothing is for sale. <a href="https://mohamed-oda245.github.io/the5vs-work/abaya-sample.html" target="_blank" rel="noopener">Open it</a>.</span><span class="ar">اسم الناس بتبحث عنه، ست صور على خلفية واحدة، خصائص وجدول مقاسات. معلَّم كنموذج؛ مفيش حاجة للبيع. <a href="https://mohamed-oda245.github.io/the5vs-work/abaya-sample.html" target="_blank" rel="noopener">افتحه</a>.</span></p></div>
       </li>
     </ul>
 
     <div class="audio">
       <h3><span class="en">A recorded call with the demo clinic's voice line</span><span class="ar">مكالمة متسجلة مع الخط الصوتي للعيادة الوهمية</span></h3>
-      <p><span class="en">1 minute 37, Egyptian Arabic. It takes a booking and hands medical questions to the team. The clinic is invented and the number is not a clinic's.</span><span class="ar">دقيقة و٣٧ ثانية، بالعربي المصري. بياخد حجز وبيسلّم الأسئلة الطبية للفريق. العيادة وهمية والرقم مش رقم عيادة.</span></p>
+      <p><span class="en">1 minute 37, Egyptian Arabic. It takes a booking and hands medical questions to the team. The clinic is invented and the number is not a clinic's.</span><span class="ar">دقيقة و37 ثانية، بالعربي المصري. بياخد حجز وبيسلّم الأسئلة الطبية للفريق. العيادة وهمية والرقم مش رقم عيادة.</span></p>
       <audio controls preload="none" src="assets/voice-demo.mp3"></audio>
       <p class="meta"><a href="https://mohamed-oda245.github.io/the5vs-work/voice/" target="_blank" rel="noopener"><span class="en">The full call and the transcript</span><span class="ar">المكالمة كاملة والنص</span></a></p>
     </div>
@@ -389,13 +406,13 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
   <div class="wrap">
     <div class="sec-head">
       <h2><span class="en">What it costs</span><span class="ar">بكام</span></h2>
-      <p class="lede"><span class="en">These are separate products, not one price list: the WhatsApp assistant is 1,500 EGP a month with nothing to set up, custom build work starts at 10,000 EGP, and a voice line is quoted on its own.</span><span class="ar">دي منتجات مختلفة مش قائمة سعر واحدة: مساعد الواتساب ١٥٠٠ جنيه في الشهر من غير مبلغ تأسيس، والشغل المخصص بيبدأ من ١٠٠٠٠ جنيه، والخط الصوتي ليه سعر لوحده.</span></p>
+      <p class="lede"><span class="en">These are separate products, not one price list: the WhatsApp assistant is 1,500 EGP a month with nothing to set up, custom build work starts at 10,000 EGP, and a voice line is quoted on its own.</span><span class="ar">دي منتجات مختلفة مش قائمة سعر واحدة: مساعد الواتساب 1,500 جنيه في الشهر من غير مبلغ تأسيس، والشغل المخصص بيبدأ من 10,000 جنيه، والخط الصوتي ليه سعر لوحده.</span></p>
     </div>
 
     <div class="offer">
       <div>
         <h3><span class="en">The WhatsApp assistant</span><span class="ar">مساعد الواتساب</span></h3>
-        <p class="price" style="margin-top:12px"><span class="en">1,500 EGP a month</span><span class="ar">١٥٠٠ جنيه في الشهر</span><small><span class="en">No setup fee. Live in about a week.</span><span class="ar">مفيش مبلغ تأسيس. بيشتغل في حدود أسبوع.</span></small></p>
+        <p class="price" style="margin-top:12px"><span class="en">1,500 EGP a month</span><span class="ar">1,500 جنيه في الشهر</span><small><span class="en">No setup fee. Live in about a week.</span><span class="ar">مفيش مبلغ تأسيس. بيشتغل في حدود أسبوع.</span></small></p>
         <ul class="ticks">
           <li><span class="en">One number, one assistant.</span><span class="ar">رقم واحد، ومساعد واحد.</span></li>
           <li><span class="en">Your prices, branches and hours in one list we write with you.</span><span class="ar">أسعارك وفروعك ومواعيدك في قائمة بنكتبها معاك.</span></li>
@@ -408,7 +425,7 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
           <span class="en"> it does not confirm appointments (your desk does), take payments, or answer anything that is not in the list you gave it.</span>
           <span class="ar"> مش بيأكد المواعيد (الاستقبال هو اللي بيأكد)، ومش بياخد فلوس، ومش بيجاوب على حاجة مش في القائمة اللي إنت مديها له.</span>
         </div>
-        <p class="side-note"><span class="en"><b>Anything else</b> (a dashboard, an automation, a site) is custom work: it starts at 10,000 EGP, quoted in writing before we start. Half before, half at handover.</span><span class="ar"><b>أي حاجة تانية</b> (لوحة، أتمتة، موقع) شغل مخصص: بيبدأ من ١٠٠٠٠ جنيه، وبنكتب السعر قبل ما نبدأ. نص قبل ونص عند التسليم.</span></p>
+        <p class="side-note"><span class="en"><b>Anything else</b> (a dashboard, an automation, a site) is custom work: it starts at 10,000 EGP, quoted in writing before we start. Half before, half at handover.</span><span class="ar"><b>أي حاجة تانية</b> (لوحة، أتمتة، موقع) شغل مخصص: بيبدأ من 10,000 جنيه، وبنكتب السعر قبل ما نبدأ. نص قبل ونص عند التسليم.</span></p>
         
       </div>
     </div>
@@ -419,7 +436,7 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
       <div class="row"><label for="cMsg"><span class="en">Messages a week</span><span class="ar">رسايل في الأسبوع</span></label><span class="val" id="cMsgV">40</span><input type="range" id="cMsg" min="5" max="400" step="5" value="40" aria-describedby="cMsgV"></div>
       <div class="row"><label for="cMin"><span class="en">Minutes each</span><span class="ar">دقايق الرسالة</span></label><span class="val" id="cMinV">5</span><input type="range" id="cMin" min="1" max="30" step="1" value="5"></div>
       <div class="row"><label for="cRate"><span class="en">Cost of an hour (EGP)</span><span class="ar">تكلفة الساعة (جنيه)</span></label><span class="val" id="cRateV">100</span><input type="range" id="cRate" min="20" max="500" step="10" value="100"></div>
-      <p class="out"><span class="en"><strong id="cHours">173</strong> hours a year, about <strong id="cCost">17,333</strong> EGP of somebody's time.</span><span class="ar">ده <strong id="cHoursAr">١٧٣</strong> ساعة في السنة، يعني حوالي <strong id="cCostAr">١٧٣٣٣</strong> جنيه من وقت حد.</span></p>
+      <p class="out"><span class="en"><strong id="cHours">173</strong> hours a year, about <strong id="cCost">17,333</strong> EGP of somebody's time.</span><span class="ar">ده <strong id="cHoursAr">173</strong> ساعة في السنة، يعني حوالي <strong id="cCostAr">17,333</strong> جنيه من وقت حد.</span></p>
       <p class="fine"><span class="en">Your arithmetic, not our promise.</span><span class="ar">ده حسابك إنت، مش وعد مننا.</span></p>
     </div>
   </div>
@@ -432,9 +449,9 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
       <p class="lede"><span class="en">Five dimensions of data. One standard we work to. We have no case studies yet, so this is the rule, not a track record.</span><span class="ar">خمس أبعاد للبيانات، ومعيار واحد بنشتغل بيه. لسه مفيش دراسات حالة، فده المعيار اللي بنشتغل بيه، مش سجل إنجازات.</span></p>
     </div>
     <ul class="laws">
-      <li><h3><span class="en">Volume</span><span class="ar">الحجم</span></h3><p><span class="en">From a 200-row spreadsheet to a 50-million-row warehouse. Size is an engineering problem with a known solution.</span><span class="ar">من ٢٠٠ صف في إكسل لـ٥٠ مليون صف في مستودع. الحجم مشكلة هندسية وليها حل.</span></p></li>
+      <li><h3><span class="en">Volume</span><span class="ar">الحجم</span></h3><p><span class="en">From a 200-row spreadsheet to a 50-million-row warehouse. Size is an engineering problem with a known solution.</span><span class="ar">من 200 صف في إكسل لـ50 مليون صف في مستودع. الحجم مشكلة هندسية وليها حل.</span></p></li>
       <li><h3><span class="en">Velocity</span><span class="ar">السرعة</span></h3><p><span class="en">Reports that arrive a day late are history. We build the number you need before you ask for it.</span><span class="ar">التقرير اللي بيوصل متأخر يوم بقى تاريخ. بنبني الرقم اللي إنت محتاجه قبل ما تطلبه.</span></p></li>
-      <li><h3><span class="en">Variety</span><span class="ar">التنوع</span></h3><p><span class="en">Spreadsheets, CRM exports, Arabic text, scanned PDFs, voice notes. Reality is messy, so the system has to work on what you actually have.</span><span class="ar">إكسل، تصديرات CRM، نص عربي، PDF ممسوح، فويس نوتس. الواقع ملخبط، فلازم النظام يشتغل على اللي عندك فعلاً.</span></p></li>
+      <li><h3><span class="en">Variety</span><span class="ar">التنوع</span></h3><p><span class="en">Spreadsheets, CRM exports, Arabic text, scanned PDFs, voice notes. Reality is messy, so the system has to work on what you actually have.</span><span class="ar">إكسل، تصديرات العملاء، نص عربي، ملفات ممسوحة، فويس نوتس. الواقع ملخبط، فلازم النظام يشتغل على اللي عندك فعلاً.</span></p></li>
       <li><h3><span class="en">Veracity</span><span class="ar">الموثوقية</span></h3><p><span class="en">Our standard: you get the test file, the log and the accuracy number for anything we hand over. If a number came from a broken join, we say so before you find it.</span><span class="ar">معيارنا: بتاخد ملف الاختبار والسجل ورقم الدقة لأي حاجة بنسلّمها. ولو رقم طلع من ربط مكسور، بنقولك قبل ما تكتشفه.</span></p></li>
       <li><h3><span class="en">Value</span><span class="ar">القيمة</span></h3><p><span class="en">Before we start we agree on one number to move: calls answered, hours saved, or bookings taken. If we cannot move it, we say so on the call.</span><span class="ar">قبل ما نبدأ بنتفق على رقم واحد نحرّكه: مكالمات اتجاوبت، ساعات اتوفّرت، أو حجوزات اتاخدت. ولو مش قادرين نحرّكه، بنقولك في المكالمة.</span></p></li>
     </ul>
@@ -447,10 +464,10 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
       <h2><span class="en">How it goes, from the first call to handover</span><span class="ar">الشغل بيمشي إزاي، من أول مكالمة للتسليم</span></h2>
     </div>
     <ol class="steps">
-      <li><h3><span class="en">A 30-minute call</span><span class="ar">مكالمة ٣٠ دقيقة</span></h3><p><span class="en">What your customers ask, and what your staff answers twenty times a day.</span><span class="ar">عملاؤك بيسألوا عن إيه، وفريقك بيرد على إيه عشرين مرة في اليوم.</span></p></li>
+      <li><h3><span class="en">A 30-minute call</span><span class="ar">مكالمة 30 دقيقة</span></h3><p><span class="en">What your customers ask, and what your staff answers twenty times a day.</span><span class="ar">عملاؤك بيسألوا عن إيه، وفريقك بيرد على إيه عشرين مرة في اليوم.</span></p></li>
       <li><h3><span class="en">We write the list with you</span><span class="ar">بنكتب القائمة معاك</span></h3><p><span class="en">Prices, services, branches and hours. One sitting, and it is the only part that needs your time.</span><span class="ar">الأسعار والخدمات والفروع والمواعيد. قعدة واحدة، وهي الجزء الوحيد اللي محتاج وقتك.</span></p></li>
       <li><h3><span class="en">You try it before you pay</span><span class="ar">بتجرّبه قبل ما تدفع</span></h3><p><span class="en">It runs on a number you can test with your own prices.</span><span class="ar">بيشتغل على رقم تقدر تجربه بأسعارك إنت.</span></p></li>
-      <li><h3><span class="en">Handover</span><span class="ar">التسليم</span></h3><p><span class="en">The first month starts the day it goes live. The 30 days after, we fix what breaks.</span><span class="ar">أول شهر بيبدأ من اليوم اللي بيشتغل فيه. والـ٣٠ يوم اللي بعده بنصلّح أي حاجة تبوظ.</span></p></li>
+      <li><h3><span class="en">Handover</span><span class="ar">التسليم</span></h3><p><span class="en">The first month starts the day it goes live. The 30 days after, we fix what breaks.</span><span class="ar">أول شهر بيبدأ من اليوم اللي بيشتغل فيه. والـ30 يوم اللي بعده بنصلّح أي حاجة تبوظ.</span></p></li>
     </ol>
   </div>
 </section>
@@ -464,7 +481,7 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
     </div>
     <details>
       <summary><span class="en">What does it cost, and how do I pay?</span><span class="ar">بكام، وبدفع إزاي؟</span></summary>
-      <div class="a"><span class="en">1,500 EGP a month for the assistant, no setup fee, by bank transfer or Instapay. A dashboard, an automation or a site starts at 10,000 EGP, half before and half at handover.</span><span class="ar">مساعد الواتساب ١٥٠٠ جنيه في الشهر من غير مبلغ تأسيس، بتحويل بنكي أو إنستا باي. واللوحة أو الأتمتة أو الموقع بيبدأ من ١٠٠٠٠ جنيه، نص قبل ونص عند التسليم.</span></div>
+      <div class="a"><span class="en">1,500 EGP a month for the assistant, no setup fee, by bank transfer or Instapay. A dashboard, an automation or a site starts at 10,000 EGP, half before and half at handover.</span><span class="ar">مساعد الواتساب 1,500 جنيه في الشهر من غير مبلغ تأسيس، بتحويل بنكي أو إنستا باي. واللوحة أو الأتمتة أو الموقع بيبدأ من 10,000 جنيه، نص قبل ونص عند التسليم.</span></div>
     </details>
     <details>
       <summary><span class="en">What if it doesn't work for my business?</span><span class="ar">ولو مطلعش مناسب لشغلي؟</span></summary>
@@ -475,6 +492,18 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
       <summary><span class="en">Is the demo a real clinic?</span><span class="ar">العرض ده عيادة حقيقية؟</span></summary>
       <div class="a"><span class="en">No. It is a demo clinic with invented prices and branches, and the page says so. No clinic has used it.</span><span class="ar">لأ. دي عيادة وهمية بأسعار وفروع متخيلة، والصفحة بتقول كده. مفيش عيادة استخدمته، ومفيش حاجة بيعملها بتوصل لحد حقيقي.</span></div>
     </details>
+    <details>
+      <summary><span class="en">What does the 1,500 include?</span><span class="ar">الـ1,500 بيشمل إيه؟</span></summary>
+      <div class="a"><span class="en">One WhatsApp number with one assistant on it, your price and service list, booking requests to your desk or your phone, Arabic and English, and changes to the list when your prices change.</span><span class="ar">رقم واتساب واحد عليه مساعد واحد، وقائمة أسعارك وخدماتك، وطلبات الحجز على المكتب أو الموبايل، بالعربي والإنجليزي، وتعديل القائمة لما أسعارك تتغير.</span></div>
+    </details>
+    <details>
+      <summary><span class="en">How many price changes a month?</span><span class="ar">كام تعديل في الأسعار في الشهر؟</span></summary>
+      <div class="a"><span class="en">As many as your prices change. Editing the list is part of the monthly fee, and the assistant only answers from the list you last approved.</span><span class="ar">قد ما أسعارك تتغير. تعديل القائمة داخل السعر الشهري، والمساعد بيجاوب من آخر قائمة إنت وافقت عليها.</span></div>
+    </details>
+    <details>
+      <summary><span class="en">Does it understand Franco-Arabic?</span><span class="ar">بيفهم فرانكو؟</span></summary>
+      <div class="a"><span class="en">No. It answers Arabic and English. Franco-Arabic input is not supported, and the assistant says it does not understand rather than guessing.</span><span class="ar">لأ. بيجاوب بالعربي والإنجليزي. الفرانكو مش مدعوم، والمساعد بيقول إنه مش فاهم بدل ما يخمّن.</span></div>
+    </details>
     
     
   </div>
@@ -484,7 +513,7 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
   <div class="wrap">
     <div class="contact-grid">
       <div>
-        <h2><span class="en">Two questions on a 30&#8209;minute call, and you'll know whether this pays for itself.</span><span class="ar">سؤالين في مكالمة ٣٠ دقيقة، وتعرف إذا كانت هتسدد تكلفتها ولا لأ.</span></h2>
+        <h2><span class="en">Two questions on a 30&#8209;minute call, and you'll know whether this pays for itself.</span><span class="ar">سؤالين في مكالمة 30 دقيقة، وتعرف إذا كانت هتسدد تكلفتها ولا لأ.</span></h2>
         <p class="lede" style="margin-top:16px"><span class="en">The call is free, and if it is not a fit I say so on it.</span><span class="ar">المكالمة مجانية، ولو مش مناسبين لبعض هقولك فيها.</span></p>
         <p class="meta" style="margin-top:18px"><span class="en">Or send it on WhatsApp: <a href="https://wa.me/201552669559" target="_blank" rel="noopener">+20 155 266 9559</a></span><span class="ar">أو ابعتها على واتساب: <a href="https://wa.me/201552669559" target="_blank" rel="noopener">+20 155 266 9559</a></span></p>
       </div>
@@ -509,16 +538,18 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
       <h3 class="team-head"><span class="en">Who you are talking to</span><span class="ar">بتتكلم مع مين</span></h3>
       <div class="team">
       <div>
-        <p><span class="en">the5vs is five co-founders in Cairo. Mohamed Ouda is on the calls; the other four build the systems with him.</span><span class="ar">the5vs خمسة مؤسسين مشاركين في القاهرة. محمد عودة بيكلمك، والأربعة التانيين بيبنوا الأنظمة معاه.</span></p>
-        <ul class="facts">
-          <li><span class="en">WhatsApp: <a href="https://wa.me/201552669559" target="_blank" rel="noopener">+20 155 266 9559</a></span><span class="ar">واتساب: <a href="https://wa.me/201552669559" target="_blank" rel="noopener">+20 155 266 9559</a></span></li>
-          <li><span class="en">Email: <a href="mailto:the5vs@outlook.com">the5vs@outlook.com</a></span><span class="ar">إيميل: <a href="mailto:the5vs@outlook.com">the5vs@outlook.com</a></span></li>
-          <li><span class="en">LinkedIn: <a href="https://www.linkedin.com/company/the5vs" target="_blank" rel="noopener">the5vs</a></span><span class="ar">لينكدإن: <a href="https://www.linkedin.com/company/the5vs" target="_blank" rel="noopener">the5vs</a></span></li>
+        
+        <ul class="people">
+          <li><a href="https://www.linkedin.com/in/mohamed-essam-ouda" target="_blank" rel="noopener">Mohamed Ouda</a><span><span class="en">Co-founder and CEO. On the calls, and owns client strategy.</span><span class="ar">مؤسس مشارك والمدير التنفيذي. بيكلم العملاء وبيمسك الاستراتيجية.</span></span></li>
+          <li><a href="https://www.linkedin.com/in/ziad-sherif-fawzy" target="_blank" rel="noopener">Ziad Sherif</a><span><span class="en">Co-founder and COO. Runs operations.</span><span class="ar">مؤسس مشارك ومدير التشغيل. بيمسك العمليات.</span></span></li>
+          <li><a href="https://www.linkedin.com/in/kerolos-thabet-51b2883a1" target="_blank" rel="noopener">Kerolos Thabet</a><span><span class="en">Co-founder and Head of Delivery. Leads what reaches you.</span><span class="ar">مؤسس مشارك ورئيس التسليم. بيمسك اللي بيوصلك.</span></span></li>
+          <li><a href="https://www.linkedin.com/in/faisal-alahmadi-44145b323" target="_blank" rel="noopener">Faisal Alahmadi</a><span><span class="en">Co-founder and CMO. Analytics and marketing.</span><span class="ar">مؤسس مشارك ومدير التسويق. التحليلات والتسويق.</span></span></li>
         </ul>
+        
       </div>
       <figure class="quote">
         <div class="score">5.0</div>
-        <p><span class="en">Rated 5.0 for the automation and B2B lead-generation work.</span><span class="ar">تقييم ٥.٠ لشغل الأتمتة وتوليد العملاء للشركات.</span></p>
+        <p><span class="en">Rated 5.0 for the automation and B2B lead-generation work.</span><span class="ar">تقييم 5.0 لشغل الأتمتة وتوليد العملاء للشركات.</span></p>
         <footer><span class="en">Horizon Services, a contracting company</span><span class="ar">Horizon Services، شركة مقاولات</span></footer>
       </figure></div>
     </div>
@@ -580,7 +611,7 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
   document.getElementById('year').textContent=String(new Date().getFullYear());
 
   var msg=document.getElementById('cMsg'), mins=document.getElementById('cMin'), rate=document.getElementById('cRate');
-  function arDigits(s){ return String(s).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function arDigits(s){ return String(s).replace(/[0-9]/g,function(d){ return '123,456,789'[d]; }); }
   function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
   function calc(){
     if(!msg||!mins||!rate) return;
@@ -590,8 +621,8 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
     document.getElementById('cRateV').textContent=rate.value;
     document.getElementById('cHours').textContent=fmt(h);
     document.getElementById('cCost').textContent=fmt(c);
-    document.getElementById('cHoursAr').textContent=arDigits(fmt(h));
-    document.getElementById('cCostAr').textContent=arDigits(fmt(c));
+    document.getElementById('cHoursAr').textContent=fmt(h);
+    document.getElementById('cCostAr').textContent=fmt(c);
   }
   [msg,mins,rate].forEach(function(el){ if(el){ el.addEventListener('input',calc); } });
   calc();
