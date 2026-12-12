@@ -80,6 +80,7 @@
   --shadow:0 18px 44px rgba(23,26,25,.12);
   --mask-ink:#000;
   --shadow-menu:0 18px 40px rgba(23,26,25,.12);
+  --shadow-thumb:0 1px 3px rgba(20,26,38,.07);
   --f-display:'Fraunces',Georgia,'Times New Roman',serif;
   --f-text:'Source Sans 3',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   --f-ar:'Plex Arabic',Tahoma,sans-serif;
@@ -173,7 +174,8 @@ figure.still{margin:0}
 @media(min-width:820px){.featured{grid-template-columns:minmax(0,1fr);gap:32px}}
 .featured img{width:100%;height:auto;max-width:min(100%,829px);object-fit:cover;object-position:top center;border-radius:14px;display:block}
 .card-mirror{display:none;margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--muted);max-width:78ch}
-@media(max-width:600px){html[data-lang="en"] .card-mirror{display:block}}
+html[data-lang="ar"] .card-mirror.ar{display:block}
+@media(max-width:600px){html[data-lang="en"] .card-mirror.en{display:block}}
 .featured .demo-body{max-width:78ch}
 .featured h3{font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);font-family:var(--f-display);font-weight:500}
 .demo-body{display:grid;gap:16px;max-width:78ch}
@@ -181,7 +183,7 @@ figure.still{margin:0}
 .limits b{color:var(--ink);font-weight:600}
 .demo-list{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
 .demo-list li{padding:64px 0 16px;border-bottom:1px solid var(--line);display:grid;gap:8px}
-.row-shot{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;border-radius:10px;display:block;border:1px solid var(--line)}
+.row-shot{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;border-radius:10px;display:block;border:1px solid var(--line-2);box-shadow:var(--shadow-thumb)}
 .row-body{display:grid;gap:8px}
 @media(min-width:820px){.demo-list li{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start}}
 .demo-list h3{font-size:1rem}
@@ -360,6 +362,7 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
     <div class="featured">
       <img src="assets/desk-booking-card.webp" width="829" height="362" loading="lazy" alt="The booking card that lands on the clinic desk screen, cropped to its fields: Ahmed, 01012345678, whitening, Nasr City branch, 25 Abbas El Akkad St., tomorrow at 11 am, from WhatsApp, waiting for the desk to confirm.">
       <p class="card-mirror en">The same card, in words: DC-4199, waiting for the desk to confirm. Ahmed, 01012345678. Whitening. Nasr City branch, 25 Abbas El Akkad St. Tomorrow at 11 am. Came in on WhatsApp.</p>
+      <p class="card-mirror ar">نفس الكارت، بالكلام: <bdi dir="ltr">DC-4199</bdi>، مستني تأكيد الاستقبال. أحمد، <bdi dir="ltr">01012345678</bdi>. تبييض. فرع مدينة نصر، 25 شارع عباس العقاد. بكره الساعة 11 الصبح. جاي من واتساب.</p>
       <div class="demo-body">
         <div>
           <h3><span class="en">A clinic front desk on WhatsApp</span><span class="ar">استقبال عيادة على واتساب</span></h3>
@@ -372,7 +375,7 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
 
     <ul class="demo-list">
       <li>
-        <img class="row-shot" src="assets/demo-property.webp" loading="lazy" alt="The property assistant demo page: the office assistant, what it does, and the button that opens it.">
+        <img class="row-shot" src="assets/demo-property.webp" loading="lazy" alt="The property assistant's page: the headline and the line on what the assistant does for the office.">
         <div class="row-body"><h3><span class="en">An office assistant for property enquiries</span><span class="ar">مساعد مكتب عقارات للاستفسارات</span></h3>
         <p><span class="en">Ranks the office's own listings by budget, area and bedrooms, says why, then books a viewing. Invented listings; no office has used it. <a href="https://mohamed-oda245.github.io/the5vs-work/real-estate/" target="_blank" rel="noopener">Open it</a>.</span><span class="ar">بيرتب وحدات المكتب حسب الميزانية والمنطقة وعدد الغرف، ويقول السبب، ويحجز معاينة. وحدات متخيلة؛ مفيش مكتب استخدمه. <a href="https://mohamed-oda245.github.io/the5vs-work/real-estate/" target="_blank" rel="noopener">افتحه</a>.</span></p></div>
       </li>
