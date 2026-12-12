@@ -192,6 +192,11 @@ figure.still{margin:0}
   .dc-confirm{display:block;text-align:center;background:#4FD1B4;color:#0B2420;font-weight:600;font-size:15px;
     border-radius:10px;padding:12px 16px;margin-top:4px}
   .dc-note{margin:2px 0 0;font-size:11.5px;line-height:1.45;color:#8FA6A3}
+  /* English view: same card, English labels and label-values, left to right, page type. The customer
+     name and the mobile stay as they are, because those are the invented booking data. */
+  html[data-lang="en"] .desk-card{direction:ltr;font-family:'Source Sans 3',system-ui,sans-serif}
+  html[data-lang="en"] .dc-fields dd{text-align:right}
+  html[data-lang="en"] .dc-id{order:-1}
 }
 .featured .demo-body{max-width:78ch}
 .featured h3{font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);font-family:var(--f-display);font-weight:500}
@@ -382,16 +387,16 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
         <!-- On a phone the desk capture is unreadable as a still, so the same card is set in the page's own
              type and scaled with the viewport. Same content as the capture, invented data, labelled below. -->
         <div class="desk-card" role="img" aria-label="The booking card that lands on the clinic desk screen: DC-4199, Ahmed, 01012345678, whitening, Nasr City branch, tomorrow at 11, from WhatsApp, waiting for the desk to confirm. A demo card with invented data.">
-          <div class="dc-top"><span class="dc-id">DC-4199</span><span class="dc-state">بانتظار التأكيد</span></div>
+          <div class="dc-top"><span class="dc-id">DC-4199</span><span class="dc-state"><span class="en">Waiting for confirmation</span><span class="ar">بانتظار التأكيد</span></span></div>
           <div class="dc-who"><b>أحمد</b><span dir="ltr">01012345678</span></div>
           <dl class="dc-fields">
-            <div><dt>الخدمة</dt><dd>تبييض الأسنان</dd></div>
-            <div><dt>اليوم والوقت</dt><dd>بكره — 11 الصبح</dd></div>
-            <div><dt>الفرع</dt><dd>مدينة نصر - 25 شارع عباس العقاد</dd></div>
-            <div><dt>جاي من</dt><dd>واتساب</dd></div>
+            <div><dt><span class="en">Service</span><span class="ar">الخدمة</span></dt><dd><span class="en">Whitening</span><span class="ar">تبييض الأسنان</span></dd></div>
+            <div><dt><span class="en">Day and time</span><span class="ar">اليوم والوقت</span></dt><dd><span class="en">Tomorrow, 11 am</span><span class="ar">بكره — 11 الصبح</span></dd></div>
+            <div><dt><span class="en">Branch</span><span class="ar">الفرع</span></dt><dd><span class="en">Nasr City, 25 Abbas El-Akkad St</span><span class="ar">مدينة نصر - 25 شارع عباس العقاد</span></dd></div>
+            <div><dt><span class="en">Coming from</span><span class="ar">جاي من</span></dt><dd><span class="en">WhatsApp</span><span class="ar">واتساب</span></dd></div>
           </dl>
-          <span class="dc-confirm">تأكيد الميعاد</span>
-          <p class="dc-note"><span class="en">Demo card, invented data: not a client, and nothing here reaches a real number.</span><span class="ar">كارت تجريبي على بيانات متخيلة: مش عميل، ومفيش حاجة هنا بتوصل لرقم حقيقي.</span></p>
+          <span class="dc-confirm"><span class="en">Confirm the appointment</span><span class="ar">تأكيد الميعاد</span></span>
+          <p class="dc-note"><span class="en">Demo card, invented data: not a client, and nothing here reaches a real number. The same assistant answers in Arabic and English.</span><span class="ar">كارت تجريبي على بيانات متخيلة: مش عميل، ومفيش حاجة هنا بتوصل لرقم حقيقي.</span></p>
         </div>
       </div>
       <div class="demo-body">
