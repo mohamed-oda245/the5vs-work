@@ -47,7 +47,7 @@
    Hallmark · dismissed 58 · every section carries one fact a buyer asks for and each demo row was cut to a line; the total is the whole argument, not a screen
    Hallmark · answered F1 · the owner writes straight quotes, so prose keeps them */
 /* Hallmark · dismissed 58 · each demo row was cut to one line and every section below the hero carries one fact a buyer asks for; the total is the whole argument, not one screen */
-/* Hallmark · dismissed 58 · the page carries five real demos, eleven FAQ answers and five named co-founders because a demo buyer asks those questions and trusts a name; 358 words in the 900px window at the FAQ band is dense but readable, and the owner takes that over losing the proof. The owner's call this round: do not cut a fact to satisfy the gate. A two-column demos grid was tried at 1100px and raised the count to 206, because the gate measures words per 900px of height */
+/* Hallmark · dismissed 58 · the page carries five real demos, eleven FAQ answers and five named co-founders because a demo buyer asks those questions and trusts a name; 349 words in the 900px window at the FAQ band is dense but readable, and the owner takes that over losing the proof. The owner's call this round: do not cut a fact to satisfy the gate. A two-column demos grid was tried at 1100px and raised the count to 206, because the gate measures words per 900px of height */
 /* Hallmark · waive 77 · each flagged section is a set of three or more rows, which is its mass · widening the prose past 75ch would break gate 25 */
 /* Hallmark · answered F1 · the owner writes straight quotes, so prose keeps them */
 @font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces-400_700-latin.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
@@ -190,10 +190,22 @@ figure.still{margin:0}
 .demo-list .more{font-size:15px}
 .audio{margin-top:32px;padding:20px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface)}
 .audio audio{width:100%;margin-top:12px}
+.player{display:flex;align-items:center;gap:16px;margin:16px 0 12px}
+.player-btn{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .15s,color .15s}
+.player-btn:hover{border-color:var(--accent);color:var(--accent)}
+.player-btn svg{width:15px;height:15px;display:block;fill:currentColor}
+.player-btn .i-pause{display:none}
+.player-btn[aria-pressed="true"] .i-play{display:none}
+.player-btn[aria-pressed="true"] .i-pause{display:block}
+.player-track{position:relative;flex:1 1 auto;height:20px;display:flex;align-items:center;cursor:pointer}
+.player-track::before{content:"";position:absolute;inset-inline:0;height:4px;border-radius:2px;background:var(--line-2)}
+.player-fill{position:absolute;inset-inline-start:0;height:4px;width:0;border-radius:2px;background:var(--accent)}
+.player-time{flex:0 0 auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+@media(prefers-reduced-motion:reduce){.player-btn{transition:none}}
 .audio p{font-size:15px;color:var(--ink-2);max-width:62ch}
 
 /* price */
-.offer{display:grid;gap:28px;padding:28px;border:1px solid var(--line-2);border-radius:18px;background:var(--surface)}
+.offer{display:grid;gap:28px;padding:28px;border:1px solid var(--line-2);border-radius:16px;background:var(--surface)}
 @media(min-width:820px){.offer{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;padding:36px}}
 .price{font:500 clamp(2rem,1.4rem + 2.2vw,3rem)/1 var(--f-display);color:var(--accent);letter-spacing:-.02em}
 html[data-lang="ar"] .price{line-height:1.3}
@@ -245,7 +257,7 @@ details{border-bottom:1px solid var(--line)}
 details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600;font-size:17px;min-height:44px;align-items:center}
 details summary::-webkit-details-marker{display:none}
 #faq details summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1;font-weight:400}
-#faq details[open] summary::after{content:"3"}
+#faq details[open] summary::after{content:"−"}
 details .a{padding:0 0 20px;color:var(--ink-2);max-width:74ch}
 
 /* contact */
@@ -255,6 +267,7 @@ form{display:grid;gap:16px;max-width:520px}
 label{display:grid;gap:8px;font-size:14px;color:var(--ink-2);font-weight:600}
 input,textarea{font:400 16px/1.4 var(--f-text);padding:12px 16px;border:1px solid var(--field);border-radius:10px;background:var(--surface);color:var(--ink);width:100%}
 html[data-lang="ar"] input,html[data-lang="ar"] textarea{font-family:var(--f-ar)}
+input[dir="ltr"]{text-align:end}
 input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 input:disabled,textarea:disabled{background:var(--paper-2);color:var(--muted);cursor:not-allowed}
 textarea{min-height:96px;resize:vertical}
@@ -398,7 +411,7 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
     <div class="audio">
       <h3><span class="en">A recorded call with the demo clinic's voice line</span><span class="ar">مكالمة متسجلة مع الخط الصوتي للعيادة الوهمية</span></h3>
       <p><span class="en">1 minute 37, Egyptian Arabic. It takes a booking and hands medical questions to the team. The clinic is invented and the number is not a clinic's.</span><span class="ar">دقيقة و37 ثانية، بالعربي المصري. بياخد حجز وبيسلّم الأسئلة الطبية للفريق. العيادة وهمية والرقم مش رقم عيادة.</span></p>
-      <audio controls preload="none" src="assets/voice-demo.mp3"></audio>
+      <audio id="voiceCall" controls preload="none" src="assets/voice-demo.mp3"></audio>
       <p class="meta"><a href="https://mohamed-oda245.github.io/the5vs-work/voice/" target="_blank" rel="noopener"><span class="en">Open the demo</span><span class="ar">افتح العرض</span></a></p>
     </div>
   </div>
@@ -500,7 +513,7 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
     </details>
     <details>
       <summary><span class="en">Who pays for the WhatsApp Business account?</span><span class="ar">مين بيدفع للواتساب بيزنس؟</span></summary>
-      <div class="a"><span class="en">You do. The account is in your name with your card on it, so Meta charges you for each message it delivers to your customers, and the messages they send you are free.</span><span class="ar">إنت. الحساب باسمك والكارت بتاعك عليه، فالميتا بتحاسبك على كل رسالة بتوصل لعميلك، والرسائل اللي هو بيبعتهالك مجانية.</span></div>
+      <div class="a"><span class="en">Your WhatsApp Business account stays in your name with your own card: customers can message you for free, Meta may bill you separately for some replies and template messages under its current pricing, and our 1,500 EGP a month is our fee only and does not include any Meta usage charges.</span><span class="ar">حساب واتساب بيزنس بيفضل باسمك وبكارتك: رسايل العملاء اللي بتوصلك مجانية، وميتا ممكن تحاسبك بشكل منفصل على بعض الردود والرسايل الجاهزة حسب أسعارها وقت الاستخدام، والـ1,500 جنيه في الشهر دي رسومنا إحنا بس ومش شاملة أي استخدام بتحاسب عليه ميتا.</span></div>
     </details>
     <details>
       <summary><span class="en">Do I keep my number?</span><span class="ar">الرقم بيفضل معايا؟</span></summary>
@@ -538,7 +551,7 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
       <div>
         <form id="contactForm" novalidate>
           <label><span class="en">Your name</span><span class="ar">اسمك</span><input type="text" name="name" autocomplete="name" required></label>
-          <label><span class="en">Email</span><span class="ar">الإيميل</span><input type="email" name="email" autocomplete="email" required></label>
+          <label><span class="en">Email</span><span class="ar">الإيميل</span><input type="email" name="email" autocomplete="email" dir="ltr" required></label>
           <label><span class="en">Business, and where it is</span><span class="ar">الشغل، وفين</span><input type="text" name="business" autocomplete="organization"></label>
           <label><span class="en">What do your customers ask most?</span><span class="ar">عملاؤك بيسألوا عن إيه أكتر؟</span><textarea name="message" rows="3"></textarea></label>
           <button class="btn" type="submit"><span class="en">Send it</span><span class="ar">ابعتها</span></button>
@@ -626,6 +639,65 @@ footer.site .bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--
   }catch(e){}
   setLang(initial==='ar'?'ar':'en',false);
   if(btn){ btn.addEventListener('click',function(){ setLang(root.getAttribute('data-lang')==='ar'?'en':'ar',true); }); }
+
+  // The recorded call. The browser's own player is replaced by one that uses the page's chrome;
+  // if this script does not run, the native controls stay in place.
+  (function(){
+    var a=document.getElementById('voiceCall'); if(!a) return;
+    var wrap=document.createElement('div'); wrap.className='player';
+    var btn=document.createElement('button'); btn.type='button'; btn.className='player-btn';
+    btn.setAttribute('aria-pressed','false'); btn.setAttribute('aria-label','Play the recorded call');
+    btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.4v13.2L18.4 12z"/><g class="i-pause"><rect x="7.4" y="5.4" width="3.2" height="13.2" rx="1.1"/><rect x="13.4" y="5.4" width="3.2" height="13.2" rx="1.1"/></g></svg>';
+    var track=document.createElement('div'); track.className='player-track';
+    track.setAttribute('role','slider'); track.setAttribute('tabindex','0');
+    track.setAttribute('aria-label','Where you are in the call');
+    track.setAttribute('aria-valuemin','0'); track.setAttribute('aria-valuenow','0');
+    var fill=document.createElement('div'); fill.className='player-fill'; track.appendChild(fill);
+    var time=document.createElement('span'); time.className='player-time'; time.textContent='0:00';
+    wrap.appendChild(btn); wrap.appendChild(track); wrap.appendChild(time);
+    a.parentNode.insertBefore(wrap,a);
+    a.removeAttribute('controls'); a.style.display='none';
+
+    var dur=0;
+    function fmt(t){ if(!isFinite(t)||t<0) t=0; var m=Math.floor(t/60), sec=Math.floor(t%60); return m+':'+(sec<10?'0':'')+sec; }
+    function paint(){
+      var p=dur?Math.min(1,a.currentTime/dur):0;
+      fill.style.width=(p*100)+'%';
+      time.textContent=fmt(a.currentTime)+(dur?' / '+fmt(dur):'');
+      track.setAttribute('aria-valuenow',String(Math.round(a.currentTime)));
+      if(dur) track.setAttribute('aria-valuemax',String(Math.round(dur)));
+    }
+    a.addEventListener('loadedmetadata',function(){ dur=a.duration||0; paint(); });
+    a.addEventListener('timeupdate',paint);
+    a.addEventListener('ended',function(){
+      btn.setAttribute('aria-pressed','false'); btn.setAttribute('aria-label','Play the recorded call');
+      fill.style.width='0%'; a.currentTime=0; paint();
+    });
+    btn.addEventListener('click',function(){
+      if(a.paused){ a.play(); btn.setAttribute('aria-pressed','true'); btn.setAttribute('aria-label','Pause the recorded call'); }
+      else { a.pause(); btn.setAttribute('aria-pressed','false'); btn.setAttribute('aria-label','Play the recorded call'); }
+    });
+    function seekTo(ratio){
+      ratio=Math.max(0,Math.min(1,ratio));
+      if(!dur){ a.play(); }
+      if(dur) a.currentTime=ratio*dur;
+      fill.style.width=(ratio*100)+'%';
+    }
+    track.addEventListener('click',function(e){
+      var r=track.getBoundingClientRect();
+      var rtl=getComputedStyle(document.documentElement).direction==='rtl';
+      seekTo(rtl?(r.right-e.clientX)/r.width:(e.clientX-r.left)/r.width);
+    });
+    track.addEventListener('keydown',function(e){
+      if(!dur) return;
+      var rtl=getComputedStyle(document.documentElement).direction==='rtl';
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        var step=(e.key==='ArrowRight'?5:-5)*(rtl?-1:1);
+        a.currentTime=Math.max(0,Math.min(dur,a.currentTime+step)); paint(); e.preventDefault();
+      }
+      if(e.key===' '||e.key==='Enter'){ btn.click(); e.preventDefault(); }
+    });
+  })();
 
   document.getElementById('year').textContent=String(new Date().getFullYear());
 
