@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة على واتساب وخط تليفون بيرد لوحده · The5Vs</title>
+<meta name="description" content="مساعد استقبال لعيادة أسنان أو جلد: أسعار ومواعيد وحجز وخط تليفون. عرض شغال على عيادة وهمية، افتحه وجرّبه.">
+<meta name="theme-color" content="#0A1320">
+<meta property="og:title" content="عيادة على واتساب وخط تليفون بيرد لوحده · The5Vs">
+<meta property="og:description" content="مساعد استقبال لعيادة أسنان أو جلد: أسعار ومواعيد وحجز وخط تليفون. عرض شغال على عيادة وهمية، افتحه وجرّبه.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A1320; --bg-2:#0F1B2D; --panel:#11192A;
+  --text:#F4F6F9; --text-2:#B6C3D2; --muted:#93A6B8;
+  --accent:#38BDF8; --accent-strong:#0EA5E9; --on-accent:#0A1320;
+  --border:#1E2A40; --border-strong:#283955;
+  --font:"IBM Plex Sans",-apple-system,system-ui,sans-serif;
+  --font-ar:"Noto Sans Arabic","IBM Plex Sans",sans-serif;
+  --wrap:1040px;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--font);
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+body.rtl{font-family:var(--font-ar)}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{max-width:64ch;text-wrap:pretty}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.en,.ar{display:none}
+body:not(.rtl) .en{display:inline}
+body.rtl .ar{display:inline}
+body:not(.rtl) .en-block{display:block}
+body.rtl .ar-block{display:block}
+.en-block,.ar-block{display:none}
+body.rtl h1,body.rtl h2,body.rtl h3{letter-spacing:0;font-weight:700}
+
+/* top bar */
+.top{border-bottom:1px solid var(--border)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand img{height:26px;width:auto}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-actions a.back{color:var(--text-2);text-decoration:none;font-size:15px;padding:10px 8px}
+.top-actions a.back:hover{color:var(--text)}
+.lang{background:none;border:1px solid var(--border-strong);color:var(--text-2);border-radius:6px;
+  min-height:44px;padding:0 14px;font:inherit;font-size:15px;cursor:pointer}
+.lang:hover{color:var(--text);border-color:var(--accent)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);
+  text-decoration:none;font-weight:600;font-size:16px;line-height:1;border-radius:6px;
+  min-height:44px;padding:0 18px;border:1px solid var(--accent)}
+.btn:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn svg{width:17px;height:17px;flex:none}
+body.rtl .btn svg{transform:scaleX(-1)}
+.btn-lg{min-height:52px;padding:0 24px;font-size:17px}
+.link{display:inline-flex;align-items:center;gap:8px;color:var(--text-2);text-decoration:none;
+  min-height:44px;font-size:16px;border-bottom:1px solid var(--border-strong)}
+.link:hover{color:var(--accent);border-color:var(--accent)}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--border)}
+.hero{border-top:0;padding:56px 0 44px}
+h1{font-size:clamp(32px,5.2vw,54px);line-height:1.1;letter-spacing:-.02em;font-weight:700;max-width:22ch}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.2;letter-spacing:-.01em;font-weight:700;margin-bottom:12px}
+h3{font-size:19px;line-height:1.3;font-weight:600;margin-bottom:6px}
+.lede{font-size:20px;line-height:1.55;color:var(--text-2);margin-top:20px;max-width:58ch}
+.actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px}
+.note{font-size:15px;color:var(--muted);margin-top:22px;max-width:62ch}
+.sub{color:var(--text-2);margin-bottom:28px;max-width:58ch}
+
+ul.plain{list-style:none;max-width:66ch}
+ul.plain li{padding:14px 0;border-top:1px solid var(--border);color:var(--text-2)}
+ul.plain li:first-child{border-top:0;padding-top:0}
+ul.plain li strong{color:var(--text);font-weight:600}
+
+.limits{background:var(--bg-2)}
+.limits ul.plain li{border-color:#1a2537}
+.limits-label{font-size:15px;color:var(--muted);margin-bottom:18px}
+
+.terms{display:grid;gap:0;max-width:66ch;margin-top:8px}
+.terms div{padding:16px 0;border-top:1px solid var(--border)}
+.terms div:first-child{border-top:0}
+.terms dt{font-weight:600;color:var(--text)}
+.terms dd{color:var(--text-2);margin-top:4px}
+
+.cta{background:var(--bg-2)}
+.cta .actions{margin-top:24px}
+
+footer{padding:40px 0 56px;border-top:1px solid var(--border);color:var(--muted);font-size:15px}
+.foot{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start}
+.foot img{height:22px;margin-bottom:12px}
+.foot a{color:var(--text-2);text-decoration:none;border-bottom:1px solid var(--border-strong);padding-bottom:1px}
+.foot a:hover{color:var(--accent)}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.foot p{max-width:46ch}
+@media (max-width:600px){
+  section{padding:40px 0}
+  .hero{padding:40px 0}
+  h1{font-size:32px}
+  .lede{font-size:18px}
+  .actions{gap:12px}
+  .actions .btn{width:100%;justify-content:center}
+  .top-actions .btn{display:none}
+  .top-in{min-height:60px;flex-wrap:nowrap}
+}
+</style>
+</head>
+<body class="rtl">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../"><img src="../assets/logo-navbar.png" alt="The5Vs" width="120" height="26"></a>
+    <div class="top-actions">
+      <a class="back" href="../"><span class="ar">كل العروض</span><span class="en">All demos</span></a>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span class="ar">English</span><span class="en">العربية</span></button>
+      <a class="btn" href="https://mohamed-oda245.github.io/the5vs-clinic-desk-demo/" target="_blank" rel="noopener"><span class="ar">افتح العرض</span><span class="en">Open the demo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <h1><span class="ar">الاستقبال بيرد على واتساب، والتليفون بيرد لوحده.</span><span class="en">The front desk answers on WhatsApp. The phone line answers itself.</span></h1>
+    <p class="lede"><span class="ar">مساعد لعيادة أسنان أو جلد في مصر. بيجاوب على الأسعار والمواعيد من قائمة واحدة، بياخد الحجز خطوة خطوة، وبيحوّل أي سؤال طبي لحد من الفريق. تحت العرض شغال، افتحه من غير ما تكتب حاجة.</span><span class="en">An assistant for a dental or dermatology clinic. It answers prices and hours from one fixed list, takes a booking step by step, and hands any medical question to a person on your team. The demo below is running. Open it and press one of the ready questions.</span></p>
+    <div class="actions">
+      <a class="btn btn-lg" href="https://mohamed-oda245.github.io/the5vs-clinic-desk-demo/" target="_blank" rel="noopener"><span class="ar">افتح العرض دلوقتي</span><span class="en">Open the demo now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="link" href="https://mohamed-oda245.github.io/the5vs-work/voice/"><span class="ar">اسمع مكالمة مسجلة، 97 ثانية</span><span class="en">Hear a recorded call, 97 seconds</span></a>
+    </div>
+    <p class="note"><span class="ar">العرض على عيادة وهمية وأسعار وهمية. مفيش عيادة حقيقية استخدمته، ومفيش رسالة بتوصل لحد.</span><span class="en">The demo runs on a fictional clinic and fictional prices. No real clinic has used it, and nothing it does reaches a real number.</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="ar">المشكلة مش إن الرد بطيء، إنه مش موجود</span><span class="en">The problem is not a slow reply. It is no reply</span></h2>
+    <p class="sub"><span class="ar">دي الشكاوى اللي بتتكرر في أي عيادة بتستقبل على واتساب والتليفون.</span><span class="en">These are the ones that come up in any clinic taking messages on WhatsApp and on the phone.</span></p>
+    <ul class="plain">
+<li><strong><span class="ar">الرسالة بتيجي بعد ما العيادة تقفل.</span><span class="en">The message arrives after the clinic has closed.</span></strong><span class="ar"> المريض بيسأل عن ميعاد الساعة 11 بالليل، ويرجع الصبح لعيادة تانية.</span><span class="en"> The patient asks at 11pm and books somewhere else by morning.</span></li>
+<li><strong><span class="ar">نفس السؤال بيتكرر طول اليوم.</span><span class="en">The same question comes all day.</span></strong><span class="ar"> بكام التبييض، بتفتحوا لحد امتى، في فرع في مكان كذا؟</span><span class="en"> How much is whitening, how late are you open, is there a branch near me.</span></li>
+<li><strong><span class="ar">الاستقبال واقف مع مريض، والتليفون بيرن.</span><span class="en">The desk is with a patient and the phone is ringing.</span></strong><span class="ar"> اللي بيحصل إن حد بيتساب يستنى، أو يمشي.</span><span class="en"> What happens is someone waits, or leaves.</span></li>
+<li><strong><span class="ar">سؤال عن وجع أو حالة طبية.</span><span class="en">A question about pain or a medical case.</span></strong><span class="ar"> ده مش سؤال بيتجاوب عليه من شات، ولازم يروح لحد بيفهم.</span><span class="en"> That is not a chat answer. It has to reach someone who knows.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="ar">اللي بيعمله العرض</span><span class="en">What the demo does</span></h2>
+    <p class="sub"><span class="ar">كل بند هنا تقدر تجربه بنفسك في العرض اللي فوق.</span><span class="en">Every line here is something you can try in the demo above.</span></p>
+    <ul class="plain">
+<li><strong><span class="ar">بيجاوب على السعر من قائمة واحدة.</span><span class="en">It answers prices from one fixed list.</span></strong><span class="ar"> فالرقم ما بيتغيرش من موظف لموظف، وما بيخترعش سعر.</span><span class="en"> So the number does not change from one receptionist to the next, and it does not invent one.</span></li>
+<li><strong><span class="ar">بياخد الحجز خطوة خطوة.</span><span class="en">It takes a booking step by step.</span></strong><span class="ar"> الخدمة، الفرع، اليوم، الوقت، الاسم، الموبايل، وبيسجّل طلب برقم مرجعي.</span><span class="en"> Service, branch, day, time, name, phone, then it records a request with a reference number.</span></li>
+<li><strong><span class="ar">الحجز بيوصل لشاشة الاستقبال في نفس اللحظة.</span><span class="en">The booking lands on the desk screen at the same moment.</span></strong><span class="ar"> الاستقبال بيأكده، والتأكيد بيرجع للمريض في نفس الشات.</span><span class="en"> The desk confirms it, and the confirmation comes back into the same chat.</span></li>
+<li><strong><span class="ar">أي رسالة فيها وجع أو حالة عاجلة بتاخد رد آمن وطلب اتصال.</span><span class="en">Pain and urgent messages get a safe reply and a callback request.</span></strong><span class="ar"> مفيش تشخيص ولا نصيحة طبية.</span><span class="en"> No diagnosis, no medical advice.</span></li>
+<li><strong><span class="ar">نسختين: أسنان، وجلد وليزر.</span><span class="en">Two versions: dental, and dermatology with laser.</span></strong><span class="ar"> عربي مصري وإنجليزي وفرانكو، وبيكمل معاك لو غيّرت اللغة في نص الكلام.</span><span class="en"> Egyptian Arabic, English and Franco-Arab, and it follows you if you switch language mid-chat.</span></li>
+<li><strong><span class="ar">وفي نسخة تليفون.</span><span class="en">There is a phone version too.</span></strong><span class="ar"> مكالمة مسجلة تسمعها في أي وقت، وصفحة حية تتكلم معاها من المتصفح.</span><span class="en"> A recorded call you can play any time, and a live page you can talk to in the browser.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="limits">
+  <div class="wrap">
+    <h2><span class="ar">فين بيوقف</span><span class="en">Where it stops</span></h2>
+    <p class="limits-label"><span class="ar">الحدود دي جزء من العرض، مش تفاصيل مخفية.</span><span class="en">These limits are part of the demo, not small print.</span></p>
+    <ul class="plain">
+<li><strong><span class="ar">بيسجّل طلب حجز، والتأكيد النهائي من شخص في العيادة.</span><span class="en">It records a booking request. A person at the clinic confirms.</span></strong><span class="ar"> وده مقصود، لأن التأكيد قرار العيادة.</span><span class="en"> That is deliberate: confirming is the clinic's call.</span></li>
+<li><strong><span class="ar">مش متوصل بتقويم ولا نظام عيادة ولا رقم واتساب حقيقي.</span><span class="en">It is not connected to a calendar, a clinic system or a real WhatsApp number.</span></strong><span class="ar"> العرض كله شغال جوه صفحة.</span><span class="en"> The whole demo runs inside the page.</span></li>
+<li><strong><span class="ar">العيادة والأسعار والفروع مختلقة.</span><span class="en">The clinic, the prices and the branches are invented.</span></strong><span class="ar"> مفيش عيادة استخدمت العرض.</span><span class="en"> No clinic has used it.</span></li>
+<li><strong><span class="ar">المكالمة الحية محتاجة المساعد شغال.</span><span class="en">The live call needs the agent running.</span></strong><span class="ar"> لو مش شغال، الصفحة بتفتح والمكالمة مش بترد. التسجيل بيشتغل دايماً.</span><span class="en"> If it is not, the page opens and the call does not answer. The recording always plays.</span></li>
+<li><strong><span class="ar">الصفحة الحية مش خط تليفون.</span><span class="en">The live page is not a phone line.</span></strong><span class="ar"> مفيش رقم حقيقي وراها.</span><span class="en"> There is no real number behind it.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="ar">التجربة، وشروطها</span><span class="en">The trial, and its terms</span></h2>
+    <p class="sub"><span class="ar">دي الشروط اللي بنشتغل بيها دلوقتي. مفيش شرط مخفي تحتها.</span><span class="en">These are the terms we are working with now. Nothing hidden under them.</span></p>
+    <dl class="terms">
+<div><dt><span class="ar">من غير رسوم تركيب</span><span class="en">No setup fee</span></dt><dd><span class="ar">مفيش مبلغ قبل التشغيل.</span><span class="en">Nothing to pay to start.</span></dd></div>
+<div><dt><span class="ar">أسبوعين شغالين قبل أول فاتورة</span><span class="en">Two weeks working before the first invoice</span></dt><dd><span class="ar">بنشغّل، وتشوفه بيشتغل على شغلكم، وبعدها بس تدفع.</span><span class="en">It runs on your work first. The first invoice comes after that.</span></dd></div>
+<div><dt><span class="ar">تلغي في أي وقت</span><span class="en">Cancel any time</span></dt><dd><span class="ar">من غير شرط ولا مدة.</span><span class="en">No lock-in, no notice period.</span></dd></div>
+<div><dt><span class="ar">تشتغل قبل 31 ديسمبر، سعر الشهر يفضل زي ما هو 12 شهر</span><span class="en">Live before 31 December, and the monthly stays the same for 12 months</span></dt><dd><span class="ar">أي عميل يبدأ قبل آخر ديسمبر، سعر الشهر بتاعه ثابت سنة كاملة.</span><span class="en">Anyone who starts before the end of December keeps that monthly price for a full year.</span></dd></div>
+    </dl>
+    <p class="note"><span class="ar">السعر مش مكتوب على الصفحة. بنبعته في المحادثة، مكتوب، قبل أي التزام، ومعاه اللي داخل فيه واللي مش داخل.</span><span class="en">The price is not on this page. We send it in the conversation, in writing, before any commitment, with what it covers and what it does not.</span></p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2><span class="ar">افتح العرض دلوقتي</span><span class="en">Open the demo now</span></h2>
+    <p class="sub"><span class="ar">افتح العرض، جرّبه بنفسك، وبعدها ابعتلنا سؤال واحد لو عايز تعرف إيه اللي بيتظبط لعيادتك.</span><span class="en">Open the demo, try it, then send us one question about what would be set up for your clinic.</span></p>
+    <div class="actions">
+      <a class="btn btn-lg" href="https://mohamed-oda245.github.io/the5vs-clinic-desk-demo/" target="_blank" rel="noopener"><span class="ar">افتح العرض دلوقتي</span><span class="en">Open the demo now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="link" href="https://wa.me/201552669559" target="_blank" rel="noopener"><span class="ar">اتكلم معانا على واتساب</span><span class="en">Message us on WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <img src="../assets/logo-footer.png" alt="The5Vs" width="96" height="22">
+      <p><span class="ar">دي صفحة عرض من the5vs عن مساعد استقبال العيادة. اللي فوق عرض شغال على بيانات مختلقة، وكل اللي بيعمله بيحصل جوه الصفحة.</span><span class="en">A the5vs page about the clinic front desk assistant. The demo above runs on invented data, and everything it does happens inside the page.</span></p>
+    </div>
+    <div class="foot-links">
+      <a href="../"><span class="ar">كل العروض</span><span class="en">All demos</span></a>
+      <a href="https://wa.me/201552669559" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:the5vs@outlook.com">the5vs@outlook.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='the5vs-lang';
+  var btn=document.getElementById('langBtn');
+  function apply(l){
+    document.documentElement.lang=l;
+    document.body.classList.toggle('rtl',l==='ar');
+    try{localStorage.setItem(KEY,l)}catch(e){}
+  }
+  var saved=null;
+  try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(saved==='en'){apply('en')}
+  btn.addEventListener('click',function(){
+    apply(document.body.classList.contains('rtl')?'en':'ar');
+  });
+})();
+</script>
+</body>
+</html>
