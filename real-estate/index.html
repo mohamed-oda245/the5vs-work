@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مساعد واتساب لمكتب عقارات · The5Vs</title>
+<meta name="description" content="مساعد لمكتب عقارات: يسأل عن الميزانية والمنطقة، يرتب الوحدات ويقول سبب كل ترشيح، ويحجز معاينة. عرض شغال على مكتب وهمي.">
+<meta name="theme-color" content="#0A1320">
+<meta property="og:title" content="مساعد واتساب لمكتب عقارات · The5Vs">
+<meta property="og:description" content="مساعد لمكتب عقارات: يسأل عن الميزانية والمنطقة، يرتب الوحدات ويقول سبب كل ترشيح، ويحجز معاينة. عرض شغال على مكتب وهمي.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A1320; --bg-2:#0F1B2D; --panel:#11192A;
+  --text:#F4F6F9; --text-2:#B6C3D2; --muted:#93A6B8;
+  --accent:#38BDF8; --accent-strong:#0EA5E9; --on-accent:#0A1320;
+  --border:#1E2A40; --border-strong:#283955;
+  --font:"IBM Plex Sans",-apple-system,system-ui,sans-serif;
+  --font-ar:"Noto Sans Arabic","IBM Plex Sans",sans-serif;
+  --wrap:1040px;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--font);
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+body.rtl{font-family:var(--font-ar)}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{max-width:64ch;text-wrap:pretty}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.en,.ar{display:none}
+body:not(.rtl) .en{display:inline}
+body.rtl .ar{display:inline}
+body:not(.rtl) .en-block{display:block}
+body.rtl .ar-block{display:block}
+.en-block,.ar-block{display:none}
+body.rtl h1,body.rtl h2,body.rtl h3{letter-spacing:0;font-weight:700}
+
+/* top bar */
+.top{border-bottom:1px solid var(--border)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand img{height:26px;width:auto}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-actions a.back{color:var(--text-2);text-decoration:none;font-size:15px;padding:10px 8px}
+.top-actions a.back:hover{color:var(--text)}
+.lang{background:none;border:1px solid var(--border-strong);color:var(--text-2);border-radius:6px;
+  min-height:44px;padding:0 14px;font:inherit;font-size:15px;cursor:pointer}
+.lang:hover{color:var(--text);border-color:var(--accent)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--on-accent);
+  text-decoration:none;font-weight:600;font-size:16px;line-height:1;border-radius:6px;
+  min-height:44px;padding:0 18px;border:1px solid var(--accent)}
+.btn:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn svg{width:17px;height:17px;flex:none}
+body.rtl .btn svg{transform:scaleX(-1)}
+.btn-lg{min-height:52px;padding:0 24px;font-size:17px}
+.link{display:inline-flex;align-items:center;gap:8px;color:var(--text-2);text-decoration:none;
+  min-height:44px;font-size:16px;border-bottom:1px solid var(--border-strong)}
+.link:hover{color:var(--accent);border-color:var(--accent)}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--border)}
+.hero{border-top:0;padding:56px 0 44px}
+h1{font-size:clamp(32px,5.2vw,54px);line-height:1.1;letter-spacing:-.02em;font-weight:700;max-width:22ch}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.2;letter-spacing:-.01em;font-weight:700;margin-bottom:12px}
+h3{font-size:19px;line-height:1.3;font-weight:600;margin-bottom:6px}
+.lede{font-size:20px;line-height:1.55;color:var(--text-2);margin-top:20px;max-width:58ch}
+.actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px}
+.note{font-size:15px;color:var(--muted);margin-top:22px;max-width:62ch}
+.sub{color:var(--text-2);margin-bottom:28px;max-width:58ch}
+
+ul.plain{list-style:none;max-width:66ch}
+ul.plain li{padding:14px 0;border-top:1px solid var(--border);color:var(--text-2)}
+ul.plain li:first-child{border-top:0;padding-top:0}
+ul.plain li strong{color:var(--text);font-weight:600}
+
+.limits{background:var(--bg-2)}
+.limits ul.plain li{border-color:#1a2537}
+.limits-label{font-size:15px;color:var(--muted);margin-bottom:18px}
+
+.terms{display:grid;gap:0;max-width:66ch;margin-top:8px}
+.terms div{padding:16px 0;border-top:1px solid var(--border)}
+.terms div:first-child{border-top:0}
+.terms dt{font-weight:600;color:var(--text)}
+.terms dd{color:var(--text-2);margin-top:4px}
+
+.cta{background:var(--bg-2)}
+.cta .actions{margin-top:24px}
+
+footer{padding:40px 0 56px;border-top:1px solid var(--border);color:var(--muted);font-size:15px}
+.foot{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start}
+.foot img{height:22px;margin-bottom:12px}
+.foot a{color:var(--text-2);text-decoration:none;border-bottom:1px solid var(--border-strong);padding-bottom:1px}
+.foot a:hover{color:var(--accent)}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.foot p{max-width:46ch}
+@media (max-width:600px){
+  section{padding:40px 0}
+  .hero{padding:40px 0}
+  h1{font-size:32px}
+  .lede{font-size:18px}
+  .actions{gap:12px}
+  .actions .btn{width:100%;justify-content:center}
+  .top-actions .btn{display:none}
+  .top-in{min-height:60px;flex-wrap:nowrap}
+}
+</style>
+</head>
+<body class="rtl">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../"><img src="../assets/logo-navbar.png" alt="The5Vs" width="120" height="26"></a>
+    <div class="top-actions">
+      <a class="back" href="../"><span class="ar">كل العروض</span><span class="en">All demos</span></a>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span class="ar">English</span><span class="en">العربية</span></button>
+      <a class="btn" href="https://the5vs-lane-demos.vercel.app/realestate" target="_blank" rel="noopener"><span class="ar">افتح العرض</span><span class="en">Open the demo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <h1><span class="ar">الوحدات بترتيب وسبب، والمشاهدة في ميعاد موجود.</span><span class="en">Listings ranked with a reason. Viewings on slots that exist.</span></h1>
+    <p class="lede"><span class="ar">مساعد لمكتب عقارات: بيسأل عن الميزانية والمنطقة وعدد الغرف، بيرتب الوحدات ويقول سبب كل ترشيح، ويحجز معاينة. ولو مفيش حاجة مناسبة، بياخد اسم ورقم بدل ما يخترع وحدة. العرض شغال، افتحه وجرّبه.</span><span class="en">An assistant for a real estate office. It asks about budget, area and bedrooms, ranks the listings and says why each one placed where it did, then books a viewing. When nothing fits, it takes a name and number instead of inventing a listing. The demo is running. Open it and try it.</span></p>
+    <div class="actions">
+      <a class="btn btn-lg" href="https://the5vs-lane-demos.vercel.app/realestate" target="_blank" rel="noopener"><span class="ar">افتح العرض دلوقتي</span><span class="en">Open the demo now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="link" href="https://wa.me/201552669559"><span class="ar">اسأل عن أي حاجة على واتساب</span><span class="en">Ask us anything on WhatsApp</span></a>
+    </div>
+    <p class="note"><span class="ar">المكتب والوحدات والأسعار مختلقة. مفيش مكتب حقيقي استخدمه، ومفيش رسالة بتوصل لحد.</span><span class="en">The office, the listings and the prices are invented. No real office has used it, and nothing it does reaches a real number.</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="ar">المكتب بيخسر العميل في أول عشر دقايق</span><span class="en">The office loses the buyer in the first ten minutes</span></h2>
+    <p class="sub"><span class="ar">دي الحاجات اللي بتتكرر في أي مكتب بيستقبل على واتساب.</span><span class="en">These are the ones that come up in any office taking enquiries on WhatsApp.</span></p>
+    <ul class="plain">
+<li><strong><span class="ar">الرسالة بتيجي بعد ما المكتب يقفل.</span><span class="en">The message arrives after the office closes.</span></strong><span class="ar"> العميل بيسأل عن وحدة معينة، والرد الصبح بيبقى متأخر.</span><span class="en"> The buyer asks about a specific unit, and a reply in the morning is already late.</span></li>
+<li><strong><span class="ar">نفس الأسئلة في كل محادثة.</span><span class="en">The same questions in every chat.</span></strong><span class="ar"> في إيه في منطقة كذا في حدود كذا، وكام متر، والتسليم إمتى.</span><span class="en"> What is there in this area at this budget, how many metres, when is delivery.</span></li>
+<li><strong><span class="ar">العميل بيقول شروطه، والمندوب بيدوّر من الأول.</span><span class="en">The buyer states their terms and the agent starts from scratch.</span></strong><span class="ar"> الميزانية والمنطقة وعدد الغرف بتتكتب في واتساب وبتتوه.</span><span class="en"> Budget, area and bedrooms get typed into WhatsApp and get lost.</span></li>
+<li><strong><span class="ar">ميعاد معاينة مش موجود، أو معادين في نفس الوقت.</span><span class="en">A viewing slot that does not exist, or two at the same time.</span></strong><span class="ar"> العميل بيوصل والمكتب مش مستعد.</span><span class="en"> The buyer arrives and the office is not ready.</span></li>
+<li><strong><span class="ar">عميل مش لاقي حاجة مناسبة، وبيسيب المحادثة.</span><span class="en">A buyer finds nothing and leaves the chat.</span></strong><span class="ar"> ومحدش عارف هو كان بيدور على إيه.</span><span class="en"> And nobody knows what they were looking for.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="ar">اللي بيعمله العرض</span><span class="en">What the demo does</span></h2>
+    <p class="sub"><span class="ar">كل بند هنا تقدر تجربه بنفسك في العرض اللي فوق.</span><span class="en">Every line here is something you can try in the demo above.</span></p>
+    <ul class="plain">
+<li><strong><span class="ar">بيسأل الأول قبل ما يرشح.</span><span class="en">It qualifies before it recommends.</span></strong><span class="ar"> الميزانية، المنطقة، عدد الغرف، بيع ولا إيجار.</span><span class="en"> Budget, area, bedrooms, sale or rent.</span></li>
+<li><strong><span class="ar">بيرتب الوحدات ويقول السبب.</span><span class="en">It ranks the listings and gives the reason.</span></strong><span class="ar"> المساحة والتسليم والمميزات، وكل وحدة ليها سبب ظاهر ليه هي في المكان ده.</span><span class="en"> Size, delivery and features, and each listing carries the reason it placed where it did.</span></li>
+<li><strong><span class="ar">مواعيد المعاينة من السبت للخميس، 11 لـ 6.</span><span class="en">Viewing slots run Saturday to Thursday, 11 to 6.</span></strong><span class="ar"> اتنين في الساعة، والجمعة مقفول، فمش بيوعد بميعاد المكتب مش قادر عليه.</span><span class="en"> Two per hour, closed Friday, so it never promises a slot the office cannot honour.</span></li>
+<li><strong><span class="ar">لو مفيش حاجة مناسبة، بياخد اسم ورقم.</span><span class="en">When nothing fits, it takes a name and number.</span></strong><span class="ar"> بيسجّل الشروط للمندوب، بدل ما يقرّب وحدة مش مطابقة ويقول دي هي.</span><span class="en"> It logs the criteria for the consultant instead of passing off a near miss as a match.</span></li>
+<li><strong><span class="ar">الإيجار من قائمة تانية.</span><span class="en">Rentals come from a separate list.</span></strong><span class="ar"> لأن كتالوج البيع فيه أسعار بيع بس، فمش بيحسب إيجار من رقم بيع.</span><span class="en"> Because the sale catalogue holds sale prices only, so it does not turn a sale price into a rent.</span></li>
+<li><strong><span class="ar">عربي مصري وإنجليزي وفرانكو.</span><span class="en">Egyptian Arabic, English and Franco-Arab.</span></strong><span class="ar"> وبيكمل معاك لو غيّرت اللغة في نص المحادثة.</span><span class="en"> And it follows you if you switch language mid-chat.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="limits">
+  <div class="wrap">
+    <h2><span class="ar">فين بيوقف</span><span class="en">Where it stops</span></h2>
+    <p class="limits-label"><span class="ar">الحدود دي جزء من العرض، مش تفاصيل مخفية.</span><span class="en">These limits are part of the demo, not small print.</span></p>
+    <ul class="plain">
+<li><strong><span class="ar">المكتب والوحدات والأسعار مختلقة.</span><span class="en">The office, the listings and the prices are invented.</span></strong><span class="ar"> مفيش مكتب استخدمه.</span><span class="en"> No office has used it.</span></li>
+<li><strong><span class="ar">صفحة الشات بتحاكي واتساب.</span><span class="en">The chat page imitates WhatsApp.</span></strong><span class="ar"> مفيش رسالة بتوصل لرقم حقيقي.</span><span class="en"> No message reaches a real number.</span></li>
+<li><strong><span class="ar">الأسئلة خارج النص بترجع رد مكتوب مسبقاً.</span><span class="en">Off-script questions get a scripted reply.</span></strong><span class="ar"> فهو مش روبوت محادثة عام، ومش بيرد على أي حاجة.</span><span class="en"> So it is not a general chatbot and does not answer anything you throw at it.</span></li>
+<li><strong><span class="ar">الترتيب في العرض مبني على كتالوج ثابت.</span><span class="en">The ranking in the demo runs on a fixed catalogue.</span></strong><span class="ar"> على وحداتكم، بيتبني على قائمة الوحدات اللي بتدوهالنا.</span><span class="en"> On your units it would run on the list you give us.</span></li>
+<li><strong><span class="ar">مش بيفتح ملف ولا بيعمل عقد.</span><span class="en">It does not open a file or draft a contract.</span></strong><span class="ar"> المعاينة والمتابعة بتفضل شغل المكتب.</span><span class="en"> The viewing and the follow-up stay with the office.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="ar">التجربة، وشروطها</span><span class="en">The trial, and its terms</span></h2>
+    <p class="sub"><span class="ar">دي الشروط اللي بنشتغل بيها دلوقتي. مفيش شرط مخفي تحتها.</span><span class="en">These are the terms we are working with now. Nothing hidden under them.</span></p>
+    <dl class="terms">
+<div><dt><span class="ar">من غير رسوم تركيب</span><span class="en">No setup fee</span></dt><dd><span class="ar">مفيش مبلغ قبل التشغيل.</span><span class="en">Nothing to pay to start.</span></dd></div>
+<div><dt><span class="ar">أسبوعين شغالين قبل أول فاتورة</span><span class="en">Two weeks working before the first invoice</span></dt><dd><span class="ar">بنشغّل، وتشوفه بيشتغل على شغلكم، وبعدها بس تدفع.</span><span class="en">It runs on your work first. The first invoice comes after that.</span></dd></div>
+<div><dt><span class="ar">تلغي في أي وقت</span><span class="en">Cancel any time</span></dt><dd><span class="ar">من غير شرط ولا مدة.</span><span class="en">No lock-in, no notice period.</span></dd></div>
+<div><dt><span class="ar">تشتغل قبل 31 ديسمبر، سعر الشهر يفضل زي ما هو 12 شهر</span><span class="en">Live before 31 December, and the monthly stays the same for 12 months</span></dt><dd><span class="ar">أي عميل يبدأ قبل آخر ديسمبر، سعر الشهر بتاعه ثابت سنة كاملة.</span><span class="en">Anyone who starts before the end of December keeps that monthly price for a full year.</span></dd></div>
+    </dl>
+    <p class="note"><span class="ar">السعر مش مكتوب على الصفحة. بنبعته في المحادثة، مكتوب، قبل أي التزام، ومعاه اللي داخل فيه واللي مش داخل.</span><span class="en">The price is not on this page. We send it in the conversation, in writing, before any commitment, with what it covers and what it does not.</span></p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2><span class="ar">افتح العرض دلوقتي</span><span class="en">Open the demo now</span></h2>
+    <p class="sub"><span class="ar">افتح العرض، جرّبه بنفسك، وبعدها ابعتلنا سؤال واحد لو عايز تعرف إيه اللي بيتظبط لمكتبكم.</span><span class="en">Open the demo, try it, then send us one question about what would be set up for your office.</span></p>
+    <div class="actions">
+      <a class="btn btn-lg" href="https://the5vs-lane-demos.vercel.app/realestate" target="_blank" rel="noopener"><span class="ar">افتح العرض دلوقتي</span><span class="en">Open the demo now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="link" href="https://wa.me/201552669559" target="_blank" rel="noopener"><span class="ar">اتكلم معانا على واتساب</span><span class="en">Message us on WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <img src="../assets/logo-footer.png" alt="The5Vs" width="96" height="22">
+      <p><span class="ar">دي صفحة عرض من the5vs عن مساعد مكتب العقارات. اللي فوق عرض شغال على بيانات مختلقة، وكل اللي بيعمله بيحصل جوه الصفحة.</span><span class="en">A the5vs page about the real estate assistant. The demo above runs on invented data, and everything it does happens inside the page.</span></p>
+    </div>
+    <div class="foot-links">
+      <a href="../"><span class="ar">كل العروض</span><span class="en">All demos</span></a>
+      <a href="https://wa.me/201552669559" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:the5vs@outlook.com">the5vs@outlook.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='the5vs-lang';
+  var btn=document.getElementById('langBtn');
+  function apply(l){
+    document.documentElement.lang=l;
+    document.body.classList.toggle('rtl',l==='ar');
+    try{localStorage.setItem(KEY,l)}catch(e){}
+  }
+  var saved=null;
+  try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(saved==='en'){apply('en')}
+  btn.addEventListener('click',function(){
+    apply(document.body.classList.contains('rtl')?'en':'ar');
+  });
+})();
+</script>
+</body>
+</html>
